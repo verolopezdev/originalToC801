@@ -10,6 +10,7 @@ import { IntervalProvider } from "./context/IntervalContext";
 import { TripProvider } from "./context/TripContext";
 
 import Menu from "./components/Menu";
+import AdMobInitializer from './components/AdMobInitializer';
 
 import Accounts from "./pages/Accounts";
 import Activity from "./pages/Activity";
@@ -86,76 +87,78 @@ const MainApp: React.FC = () => {
 
   return (
       <UserProvider>
-          <ExchangeRateProvider>
-            <DatePickerProvider>
-              <NumericKeypadProvider>
-                <ExpenseProvider>
-                  <IntervalProvider>
-                    <TripProvider>
-                      <IonSplitPane contentId="main">
-                        <Menu />
+        <AdMobInitializer />
 
-                        <IonRouterOutlet id="main" animated={false}>
-                          <Route path="/app/dashboard" component={Dashboard} exact />
+        <ExchangeRateProvider>
+          <DatePickerProvider>
+            <NumericKeypadProvider>
+              <ExpenseProvider>
+                <IntervalProvider>
+                  <TripProvider>
+                    <IonSplitPane contentId="main">
+                      <Menu />
 
-                          <Route path="/app/accounts" component={Accounts} exact />
-                          <Route path="/app/activity" component={Activity} exact />
-                          <Route path="/app/backup" component={BackUp} exact />
-                          <Route path="/app/billing" component={Billing} exact />
-                          <Route path="/app/calendar" component={Calendar} exact />
-                          <Route path="/app/categories" component={Categories} exact />
-                          <Route path="/app/currency" component={Currency} exact />
-                          <Route path="/app/default" component={DefaultPage} exact />
+                      <IonRouterOutlet id="main" animated={false}>
+                        <Route path="/app/dashboard" component={Dashboard} exact />
 
-                          <Route path="/app/devFileExplorer" component={FileExplorer} exact />
-                          <Route path="/app/devSeeding" component={SeedExpensesPage} exact />
+                        <Route path="/app/accounts" component={Accounts} exact />
+                        <Route path="/app/activity" component={Activity} exact />
+                        <Route path="/app/backup" component={BackUp} exact />
+                        <Route path="/app/billing" component={Billing} exact />
+                        <Route path="/app/calendar" component={Calendar} exact />
+                        <Route path="/app/categories" component={Categories} exact />
+                        <Route path="/app/currency" component={Currency} exact />
+                        <Route path="/app/default" component={DefaultPage} exact />
 
-                          <Route path="/app/editaccount/:accountId" component={EditAccount} exact />
-                          <Route path="/app/editcategory/:categoryId" component={EditCategory} exact />
-                          <Route path="/app/editexpense/:expenseId" component={EditExpense} exact />
-                          <Route path="/app/editrecurrence/:seriesId" component={EditRecurrence} exact />
-                          <Route path="/app/editsubcategory/:categoryId" component={EditSubcategory} exact />
-                          <Route path="/app/edittrip/:tripId" component={EditTrip} exact />
+                        <Route path="/app/devFileExplorer" component={FileExplorer} exact />
+                        <Route path="/app/devSeeding" component={SeedExpensesPage} exact />
 
-                          <Route path="/app/exportdata" component={ExportData} exact />
-                          <Route path="/app/getpremium" component={GetPremium} exact />
-                          <Route path="/app/help" component={HelpPage} exact />
-                          <Route path="/app/logout" component={LogOut} exact />
-                          <Route path="/app/logrecurrenceexpense/:seriesId" component={LogRecurrenceExpense} exact />
+                        <Route path="/app/editaccount/:accountId" component={EditAccount} exact />
+                        <Route path="/app/editcategory/:categoryId" component={EditCategory} exact />
+                        <Route path="/app/editexpense/:expenseId" component={EditExpense} exact />
+                        <Route path="/app/editrecurrence/:seriesId" component={EditRecurrence} exact />
+                        <Route path="/app/editsubcategory/:categoryId" component={EditSubcategory} exact />
+                        <Route path="/app/edittrip/:tripId" component={EditTrip} exact />
 
-                          <Route path="/app/newaccount" component={NewAccount} exact />
-                          <Route path="/app/newcategory" component={NewCategory} exact />
-                          <Route path="/app/newexpense/:passedAccountId" component={NewExpense} exact />
-                          <Route path="/app/newsubcategory/:categoryId" component={NewSubCategory} exact />
-                          <Route path="/app/newtrip" component={NewTrip} exact />
+                        <Route path="/app/exportdata" component={ExportData} exact />
+                        <Route path="/app/getpremium" component={GetPremium} exact />
+                        <Route path="/app/help" component={HelpPage} exact />
+                        <Route path="/app/logout" component={LogOut} exact />
+                        <Route path="/app/logrecurrenceexpense/:seriesId" component={LogRecurrenceExpense} exact />
 
-                          <Route path="/app/otherperiods" component={OtherPeriods} exact />
-                          <Route path="/app/profile" component={Profile} exact />
-                          <Route path="/app/reccurrences" component={Reccurrences} exact />
-                          <Route path="/app/settings" component={Settings} exact />
+                        <Route path="/app/newaccount" component={NewAccount} exact />
+                        <Route path="/app/newcategory" component={NewCategory} exact />
+                        <Route path="/app/newexpense/:passedAccountId" component={NewExpense} exact />
+                        <Route path="/app/newsubcategory/:categoryId" component={NewSubCategory} exact />
+                        <Route path="/app/newtrip" component={NewTrip} exact />
 
-                          <Route
-                            path="/app/statisticscategory/:categoryId/:year/:month"
-                            component={StatisticsCategory}
-                            exact
-                          />
-                          <Route path="/app/statistics" component={Statistics} exact />
+                        <Route path="/app/otherperiods" component={OtherPeriods} exact />
+                        <Route path="/app/profile" component={Profile} exact />
+                        <Route path="/app/reccurrences" component={Reccurrences} exact />
+                        <Route path="/app/settings" component={Settings} exact />
 
-                          <Route path="/app/themes" component={ThemePage} exact />
-                          <Route path="/app/travelmode" component={TravelMode} exact />
-                          <Route path="/app/viewtrip/:tripId" component={ViewTrip} exact />
-                          <Route path="/app/viewrecurrence/:seriesId" component={ViewRecurrence} exact />
+                        <Route
+                          path="/app/statisticscategory/:categoryId/:year/:month"
+                          component={StatisticsCategory}
+                          exact
+                        />
+                        <Route path="/app/statistics" component={Statistics} exact />
 
-                          <Route path="/app/testpage" component={TestPage} exact />
-                          <Route path="/app/splashscreen" component={SplashScreen} exact />
-                        </IonRouterOutlet>
-                      </IonSplitPane>
-                    </TripProvider>
-                  </IntervalProvider>
-                </ExpenseProvider>
-              </NumericKeypadProvider>
-            </DatePickerProvider>
-          </ExchangeRateProvider>
+                        <Route path="/app/themes" component={ThemePage} exact />
+                        <Route path="/app/travelmode" component={TravelMode} exact />
+                        <Route path="/app/viewtrip/:tripId" component={ViewTrip} exact />
+                        <Route path="/app/viewrecurrence/:seriesId" component={ViewRecurrence} exact />
+
+                        <Route path="/app/testpage" component={TestPage} exact />
+                        <Route path="/app/splashscreen" component={SplashScreen} exact />
+                      </IonRouterOutlet>
+                    </IonSplitPane>
+                  </TripProvider>
+                </IntervalProvider>
+              </ExpenseProvider>
+            </NumericKeypadProvider>
+          </DatePickerProvider>
+        </ExchangeRateProvider>
       </UserProvider>
   );
 };

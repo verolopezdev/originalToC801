@@ -35,6 +35,7 @@ import { useExpense } from '../context/ExpenseContext';
 
 // Services
 import { initializeAdMob } from '../services/Admob';
+import NativeAdManager from '../services/NativeAdManager';
 
 // Utilities
 import { getDateRangeForInterval } from '../utils/getDateRangeForInterval';
@@ -276,99 +277,30 @@ const Dashboard: React.FC = () => {
   // --------------------------------------------------
 
   useIonViewDidEnter(() => {
-    // Do not load ads for premium users or web browsers.
-    if (
-      isPremiumRef.current ||
-      !Capacitor.isNativePlatform()
-    ) {
+    if (user?.isPremium || !Capacitor.isNativePlatform()) {
       return;
     }
-
-    // Avoid creating a duplicate feed.
-    if (adFeedRef.current) {
-      return;
-    }
-
-    const generation = ++feedGenerationRef.current;
-
-    setAdFeedReady(false);
-
+  
+    let cancelled = false;
+  
     const createFeed = async () => {
-      try {
-        console.log('[AdMob] Initializing Dashboard feed...');
-
-        // Step 1: Initialize Google Mobile Ads.
-        await initializeAdMob();
-
-        // Step 2: Stop if Dashboard was left or user became premium.
-        if (
-          generation !== feedGenerationRef.current ||
-          isPremiumRef.current
-        ) {
-          return;
-        }
-
-        // Step 3: Get the native scroll element on iOS.
-        /*
-        let scrollElement: HTMLElement | undefined;
-
-        if (Capacitor.getPlatform() === 'ios') {
-          const ionContent = contentRef.current;
-
-          if (!ionContent) {
-            throw new Error(
-              'Dashboard IonContent is not available.'
-            );
-          }
-
-          scrollElement = await ionContent.getScrollElement();
-        }
-        */
-
-        // Step 3: Create the native feed.
-        const feed = await NativeAdFeed.create({
-          feedId: FEED_ID,
-          template: NativeAdTemplate.Medium,
-          isTesting: true,
-        });
-
-        // Step 4: Create the native feed.
-        /*
-        const feed = await NativeAdFeed.create({
-          feedId: FEED_ID,
-          template: NativeAdTemplate.Medium,
-          isTesting: true,
-          ...(scrollElement ? { scrollElement } : {}),
-        });
-        */
-       
-        // Step 5: Check again after asynchronous creation.
-        if (
-          generation !== feedGenerationRef.current ||
-          isPremiumRef.current
-        ) {
-          await feed.destroy();
-          return;
-        }
-
-        // Step 6: Save feed reference and render the slot.
-        adFeedRef.current = feed;
-
+      const feed = await NativeAdManager.createFeed({
+        feedId: FEED_ID,
+        template: NativeAdTemplate.Medium,
+        isPremium: Boolean(user?.isPremium),
+        isTesting: true,
+      });
+  
+      if (!cancelled && feed) {
         setAdFeedReady(true);
-
-        console.log('[AdMob] Dashboard feed created successfully');
-
-      } catch (error) {
-        console.error(
-          '[AdMob] Dashboard feed creation failed:',
-          error
-        );
-
-        setAdFeedReady(false);
       }
     };
-
+  
     void createFeed();
+  
+    return () => {
+      cancelled = true;
+    };
   });
 
   // --------------------------------------------------
@@ -376,32 +308,8 @@ const Dashboard: React.FC = () => {
   // --------------------------------------------------
 
   useIonViewWillLeave(() => {
-    // Invalidate pending asynchronous operations.
-    feedGenerationRef.current += 1;
-
     setAdFeedReady(false);
-
-    const feed = adFeedRef.current;
-
-    adFeedRef.current = null;
-
-    if (feed) {
-      const destroyFeed = async () => {
-        try {
-          await feed.destroy();
-
-          console.log('[AdMob] Dashboard feed destroyed');
-
-        } catch (error) {
-          console.error(
-            '[AdMob] Dashboard feed destruction failed:',
-            error
-          );
-        }
-      };
-
-      void destroyFeed();
-    }
+    void NativeAdManager.destroyFeed(FEED_ID);
   });
 
   // --------------------------------------------------
@@ -409,37 +317,9 @@ const Dashboard: React.FC = () => {
   // --------------------------------------------------
 
   useEffect(() => {
-    if (!user?.isPremium) {
-      return;
-    }
-
-    // Invalidate any pending feed creation.
-    feedGenerationRef.current += 1;
-
-    setAdFeedReady(false);
-
-    const feed = adFeedRef.current;
-
-    adFeedRef.current = null;
-
-    if (feed) {
-      const destroyFeed = async () => {
-        try {
-          await feed.destroy();
-
-          console.log(
-            '[AdMob] Dashboard feed removed for premium user'
-          );
-
-        } catch (error) {
-          console.error(
-            '[AdMob] Premium feed destruction failed:',
-            error
-          );
-        }
-      };
-
-      void destroyFeed();
+    if (user?.isPremium) {
+      setAdFeedReady(false);
+      void NativeAdManager.destroyFeed(FEED_ID);
     }
   }, [user?.isPremium]);
 

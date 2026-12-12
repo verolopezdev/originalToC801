@@ -11,10 +11,11 @@
     "test.unit": "vitest",
     "lint": "eslint",
     "release": "node scripts/release.cjs",
-    "sync-version": "node scripts/sync-version.cjs"
+    "sync-version": "node scripts/sync-version.cjs",
+    "postinstall": "patch-package"
   },
   "dependencies": {
-    "@capacitor-community/admob": "^8.5.1",
+    "@capacitor-community/admob": "8.5.1",
     "@capacitor/android": "^8.0.0",
     "@capacitor/app": "^8.0.0",
     "@capacitor/camera": "^8.0.0",
@@ -81,6 +82,7 @@
     "eslint": "^8.35.0",
     "eslint-plugin-react": "^7.32.2",
     "jsdom": "^22.1.0",
+    "patch-package": "^8.0.1",
     "terser": "^5.4.0",
     "typescript": "^5.1.6",
     "vite": "^5.4.20",

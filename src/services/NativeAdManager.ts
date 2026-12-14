@@ -17,11 +17,19 @@ type FeedConfig = {
 class NativeAdManager {
   private feeds = new Map<string, NativeAdFeed>();
   private pending = new Map<string, Promise<NativeAdFeed | null>>();
+  private generations = new Map<string, number>();
 
   async createFeed(config: FeedConfig): Promise<NativeAdFeed | null> {
-    const { feedId, template, isPremium, isTesting = true } = config;
+    const {
+      feedId,
+      template,
+      isPremium,
+      isTesting = true,
+    } = config;
 
-    if (isPremium || !Capacitor.isNativePlatform()) return null;
+    if (isPremium || !Capacitor.isNativePlatform()) {
+      return null;
+    }
 
     const existing = this.feeds.get(feedId);
     if (existing) return existing;
@@ -29,19 +37,28 @@ class NativeAdManager {
     const pending = this.pending.get(feedId);
     if (pending) return pending;
 
-    const task = (async () => {
+    const generation = this.generations.get(feedId) ?? 0;
+
+    const task = Promise.resolve().then(async () => {
       try {
         await initializeAdMob();
 
-        // Another request may have created the feed meanwhile.
-        const current = this.feeds.get(feedId);
-        if (current) return current;
+        // Check whether this request was cancelled.
+        if ((this.generations.get(feedId) ?? 0) !== generation) {
+          return null;
+        }
 
         const feed = await NativeAdFeed.create({
           feedId,
           template,
           isTesting,
         });
+
+        // If the page was left while creating the feed, destroy it.
+        if ((this.generations.get(feedId) ?? 0) !== generation) {
+          await feed.destroy();
+          return null;
+        }
 
         this.feeds.set(feedId, feed);
 
@@ -52,9 +69,11 @@ class NativeAdManager {
         console.error(`[AdMob] Feed creation failed: ${feedId}`, error);
         return null;
       } finally {
-        this.pending.delete(feedId);
+        if (this.pending.get(feedId) === task) {
+          this.pending.delete(feedId);
+        }
       }
-    })();
+    });
 
     this.pending.set(feedId, task);
 
@@ -66,10 +85,16 @@ class NativeAdManager {
   }
 
   async destroyFeed(feedId: string): Promise<void> {
-    const feed = this.feeds.get(feedId);
-    if (!feed) return;
+    // Invalidate any creation currently in progress.
+    const generation = this.generations.get(feedId) ?? 0;
+    this.generations.set(feedId, generation + 1);
 
+    this.pending.delete(feedId);
+
+    const feed = this.feeds.get(feedId);
     this.feeds.delete(feedId);
+
+    if (!feed) return;
 
     try {
       await feed.destroy();
@@ -80,8 +105,13 @@ class NativeAdManager {
   }
 
   async destroyAll(): Promise<void> {
+    const feedIds = new Set([
+      ...this.feeds.keys(),
+      ...this.pending.keys(),
+    ]);
+
     await Promise.all(
-      Array.from(this.feeds.keys()).map(id => this.destroyFeed(id))
+      Array.from(feedIds).map(id => this.destroyFeed(id))
     );
   }
 

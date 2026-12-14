@@ -6,6 +6,7 @@ import { Dayjs } from 'dayjs';
 
 // App components
 import TransactionItem from './TransactionItem';
+import NativeAdSlot from './NativeAdSlot';
 
 // Styles
 import '../Main.css';
@@ -18,6 +19,8 @@ interface Props {
   reverse?: boolean;
   accountId?: string;
   fixedLimit?: number; // Optional: if set, loads only this many records (e.g., 10 for Dashboard)
+  nativeAdFeedId?: string;
+  nativeAdSlotKey?: string;
 }
 
 const TransactionList: React.FC<Props> = ({
@@ -27,6 +30,8 @@ const TransactionList: React.FC<Props> = ({
   reverse = false,
   accountId,
   fixedLimit,
+  nativeAdFeedId,
+  nativeAdSlotKey,
 }) => {
   const { t } = useTranslation();
   
@@ -75,41 +80,50 @@ const TransactionList: React.FC<Props> = ({
       {/* Conditionally show loading indicator or transactions */}
       {hasLoaded && (
         expenses.length > 0 ? (
-          expenses.map((exp) => {
+          expenses.map((exp, index) => {
             const category = getCategory(exp.categoryId);
             const subcategory = getSubcategory(exp.subcategoryId);
             const accountName = getAccountName(exp.accountId)?.accountName || '';
-
+          
             const amount =
               exp.expenseAmountAlt > 0 ? exp.expenseAmountAlt :
               exp.expenseAmountTrip > 0 ? exp.expenseAmountTrip :
               exp.expenseAmountDefault;
-
+          
             const categoryDisplayName = category
               ? category.systemCategory
                 ? t(`categories.${category.categoryName}`)
                 : category.categoryName
               : "";
-
+          
             return (
-              <TransactionItem
-                key={exp.expenseId}
-                isActive={exp.isActive}
-                categoryIcon={subcategory?.subcategoryIcon || category?.categoryIcon || ""}
-                categoryColor={subcategory?.subcategoryColor || category?.categoryColor || ""}
-                categoryName={subcategory?.subcategoryName || categoryDisplayName || "Unknown"}
-                accountName={accountName}
-                expenseNote={exp.expenseNote}
-                expenseId={exp.expenseId}
-                expenseAmount={amount}
-                expenseDate={exp.expenseDate}
-                expenseCurrencyCode={exp.expenseCurrencyCode}
-                tripId={exp.tripId}
-                installmentIndex={exp.installmentIndex}
-                totalInstallments={exp.totalInstallments}
-                owner={exp.owner}
-                {...(exp.seriesId ? { autoLogged: exp.autoLogged } : {})}
-              />
+              <React.Fragment key={exp.expenseId}>
+                <TransactionItem
+                  isActive={exp.isActive}
+                  categoryIcon={subcategory?.subcategoryIcon || category?.categoryIcon || ""}
+                  categoryColor={subcategory?.subcategoryColor || category?.categoryColor || ""}
+                  categoryName={subcategory?.subcategoryName || categoryDisplayName || "Unknown"}
+                  accountName={accountName}
+                  expenseNote={exp.expenseNote}
+                  expenseId={exp.expenseId}
+                  expenseAmount={amount}
+                  expenseDate={exp.expenseDate}
+                  expenseCurrencyCode={exp.expenseCurrencyCode}
+                  tripId={exp.tripId}
+                  installmentIndex={exp.installmentIndex}
+                  totalInstallments={exp.totalInstallments}
+                  owner={exp.owner}
+                  {...(exp.seriesId ? { autoLogged: exp.autoLogged } : {})}
+                />
+          
+                {index === 4 && nativeAdFeedId && nativeAdSlotKey && (
+                  <NativeAdSlot
+                    feedId={nativeAdFeedId}
+                    slotKey={nativeAdSlotKey}
+                    size="small"
+                  />
+                )}
+              </React.Fragment>
             );
           })
         ) : (

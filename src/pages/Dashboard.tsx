@@ -84,6 +84,9 @@ const appPages: AppPage[] = [
   { title: 'activity', url: '/app/activity', icon: cashOutline },
 ];
 
+const TRANSACTIONS_FEED_ID = 'transactions-feed';
+const TRANSACTIONS_AD_SLOT_KEY = 'transactions-inline-ad';
+
 // --------------------------------------------------
 // Dashboard
 // --------------------------------------------------
@@ -140,6 +143,7 @@ const Dashboard: React.FC = () => {
   // --------------------------------------------------
 
   const [adFeedReady, setAdFeedReady] = useState(false);
+  const [transactionAdFeedReady, setTransactionAdFeedReady] = useState(false);
 
   const adFeedRef = useRef<
     Awaited<ReturnType<typeof NativeAdFeed.create>> | null
@@ -281,26 +285,31 @@ const Dashboard: React.FC = () => {
       return;
     }
   
-    let cancelled = false;
-  
-    const createFeed = async () => {
-      const feed = await NativeAdManager.createFeed({
+    const createFeeds = async () => {
+      const mediumFeed = await NativeAdManager.createFeed({
         feedId: FEED_ID,
         template: NativeAdTemplate.Medium,
         isPremium: Boolean(user?.isPremium),
         isTesting: true,
       });
   
-      if (!cancelled && feed) {
+      if (mediumFeed) {
         setAdFeedReady(true);
+      }
+  
+      const smallFeed = await NativeAdManager.createFeed({
+        feedId: TRANSACTIONS_FEED_ID,
+        template: NativeAdTemplate.Small,
+        isPremium: Boolean(user?.isPremium),
+        isTesting: true,
+      });
+  
+      if (smallFeed) {
+        setTransactionAdFeedReady(true);
       }
     };
   
-    void createFeed();
-  
-    return () => {
-      cancelled = true;
-    };
+    void createFeeds();
   });
 
   // --------------------------------------------------
@@ -309,7 +318,10 @@ const Dashboard: React.FC = () => {
 
   useIonViewWillLeave(() => {
     setAdFeedReady(false);
+    setTransactionAdFeedReady(false);
+  
     void NativeAdManager.destroyFeed(FEED_ID);
+    void NativeAdManager.destroyFeed(TRANSACTIONS_FEED_ID);
   });
 
   // --------------------------------------------------
@@ -319,7 +331,10 @@ const Dashboard: React.FC = () => {
   useEffect(() => {
     if (user?.isPremium) {
       setAdFeedReady(false);
+      setTransactionAdFeedReady(false);
+  
       void NativeAdManager.destroyFeed(FEED_ID);
+      void NativeAdManager.destroyFeed(TRANSACTIONS_FEED_ID);
     }
   }, [user?.isPremium]);
 
@@ -465,6 +480,10 @@ const Dashboard: React.FC = () => {
                 end={end}
                 reverse={true}
                 fixedLimit={10}
+                nativeAdFeedId={
+                  transactionAdFeedReady ? TRANSACTIONS_FEED_ID : undefined
+                }
+                nativeAdSlotKey={TRANSACTIONS_AD_SLOT_KEY}
               />
             )}
           </section>

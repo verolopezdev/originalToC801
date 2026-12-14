@@ -8,11 +8,11 @@ index 0000000..f76dd23
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/.gradle/9.8.1/fileChanges/last-build.bin differ
 diff --git a/node_modules/@capacitor-community/admob/android/.gradle/9.8.1/fileHashes/fileHashes.bin b/node_modules/@capacitor-community/admob/android/.gradle/9.8.1/fileHashes/fileHashes.bin
 new file mode 100644
-index 0000000..cd4af1b
+index 0000000..fd93ce3
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/.gradle/9.8.1/fileHashes/fileHashes.bin differ
 diff --git a/node_modules/@capacitor-community/admob/android/.gradle/9.8.1/fileHashes/fileHashes.lock b/node_modules/@capacitor-community/admob/android/.gradle/9.8.1/fileHashes/fileHashes.lock
 new file mode 100644
-index 0000000..8d83a42
+index 0000000..2c99f29
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/.gradle/9.8.1/fileHashes/fileHashes.lock differ
 diff --git a/node_modules/@capacitor-community/admob/android/.gradle/9.8.1/gc.properties b/node_modules/@capacitor-community/admob/android/.gradle/9.8.1/gc.properties
 new file mode 100644
@@ -41,7 +41,7 @@ index 0000000..0d259dd
 +o/classes
 diff --git a/node_modules/@capacitor-community/admob/android/build/.transforms/369db5935c1bcec3b39c26f4d4c8744c/transformed/classes/classes_dex/classes.dex b/node_modules/@capacitor-community/admob/android/build/.transforms/369db5935c1bcec3b39c26f4d4c8744c/transformed/classes/classes_dex/classes.dex
 new file mode 100644
-index 0000000..29e5b93
+index 0000000..da3452d
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/.transforms/369db5935c1bcec3b39c26f4d4c8744c/transformed/classes/classes_dex/classes.dex differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/.transforms/ebcd48943611b1f1fd74c7bafb719b8e/results.bin b/node_modules/@capacitor-community/admob/android/build/.transforms/ebcd48943611b1f1fd74c7bafb719b8e/results.bin
 new file mode 100644
@@ -260,11 +260,11 @@ index 0000000..0a2c25d
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/.transforms/ebcd48943611b1f1fd74c7bafb719b8e/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/com/getcapacitor/community/admob/nativeads/NativeAdPluginEvents.dex differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/.transforms/ebcd48943611b1f1fd74c7bafb719b8e/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/com/getcapacitor/community/admob/nativeads/PluginNativeAdView$Companion.dex b/node_modules/@capacitor-community/admob/android/build/.transforms/ebcd48943611b1f1fd74c7bafb719b8e/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/com/getcapacitor/community/admob/nativeads/PluginNativeAdView$Companion.dex
 new file mode 100644
-index 0000000..c9c2f02
+index 0000000..2a0b194
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/.transforms/ebcd48943611b1f1fd74c7bafb719b8e/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/com/getcapacitor/community/admob/nativeads/PluginNativeAdView$Companion.dex differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/.transforms/ebcd48943611b1f1fd74c7bafb719b8e/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.dex b/node_modules/@capacitor-community/admob/android/build/.transforms/ebcd48943611b1f1fd74c7bafb719b8e/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.dex
 new file mode 100644
-index 0000000..66640fd
+index 0000000..14e7435
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/.transforms/ebcd48943611b1f1fd74c7bafb719b8e/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.dex differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/.transforms/ebcd48943611b1f1fd74c7bafb719b8e/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/com/getcapacitor/community/admob/rewarded/AdRewardExecutor.dex b/node_modules/@capacitor-community/admob/android/build/.transforms/ebcd48943611b1f1fd74c7bafb719b8e/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/com/getcapacitor/community/admob/rewarded/AdRewardExecutor.dex
 new file mode 100644
@@ -374,7 +374,7 @@ index 0000000..9e26dfe
 \ No newline at end of file
 diff --git a/node_modules/@capacitor-community/admob/android/build/intermediates/compile_library_classes_jar/debug/bundleLibCompileToJarDebug/classes.jar b/node_modules/@capacitor-community/admob/android/build/intermediates/compile_library_classes_jar/debug/bundleLibCompileToJarDebug/classes.jar
 new file mode 100644
-index 0000000..a1e3fff
+index 0000000..25b339a
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/intermediates/compile_library_classes_jar/debug/bundleLibCompileToJarDebug/classes.jar differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar b/node_modules/@capacitor-community/admob/android/build/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar
 new file mode 100644
@@ -805,11 +805,11 @@ index 0000000..06ba36a
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/com/getcapacitor/community/admob/nativeads/NativeAdPluginEvents.class differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/com/getcapacitor/community/admob/nativeads/PluginNativeAdView$Companion.class b/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/com/getcapacitor/community/admob/nativeads/PluginNativeAdView$Companion.class
 new file mode 100644
-index 0000000..59655d9
+index 0000000..f64ccdc
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/com/getcapacitor/community/admob/nativeads/PluginNativeAdView$Companion.class differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.class b/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.class
 new file mode 100644
-index 0000000..f01a1b7
+index 0000000..6c5d9ac
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.class differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/com/getcapacitor/community/admob/rewarded/AdRewardExecutor.class b/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/com/getcapacitor/community/admob/rewarded/AdRewardExecutor.class
 new file mode 100644
@@ -853,7 +853,7 @@ index 0000000..c3037ed
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/com/getcapacitor/community/admob/rewardedinterstitial/models/SsvInfo.class differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_jar/debug/bundleLibRuntimeToJarDebug/classes.jar b/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_jar/debug/bundleLibRuntimeToJarDebug/classes.jar
 new file mode 100644
-index 0000000..cbf7156
+index 0000000..7955e50
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/intermediates/runtime_library_classes_jar/debug/bundleLibRuntimeToJarDebug/classes.jar differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/intermediates/symbol_list_with_package_name/debug/generateDebugRFile/package-aware-r.txt b/node_modules/@capacitor-community/admob/android/build/intermediates/symbol_list_with_package_name/debug/generateDebugRFile/package-aware-r.txt
 new file mode 100644
@@ -864,7 +864,7 @@ index 0000000..0790a4d
 +com.getcapacitor.community.admob.admob
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab
 new file mode 100644
-index 0000000..63f3b77
+index 0000000..e37cbe6
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream
 new file mode 100644
@@ -880,7 +880,7 @@ index 0000000..6a294aa
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at
 new file mode 100644
-index 0000000..331f4bd
+index 0000000..9324483
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i
 new file mode 100644
@@ -892,7 +892,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab
 new file mode 100644
-index 0000000..80a87d6
+index 0000000..c74c631
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream
 new file mode 100644
@@ -908,7 +908,7 @@ index 0000000..3085af4
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at
 new file mode 100644
-index 0000000..1c60df2
+index 0000000..8ea3d1a
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i
 new file mode 100644
@@ -920,7 +920,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab
 new file mode 100644
-index 0000000..d99b201
+index 0000000..d54505a
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream
 new file mode 100644
@@ -936,7 +936,7 @@ index 0000000..3085af4
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at
 new file mode 100644
-index 0000000..5cba38e
+index 0000000..15281d9
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i
 new file mode 100644
@@ -976,7 +976,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab_i.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab
 new file mode 100644
-index 0000000..64b1c05
+index 0000000..edc5983
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream
 new file mode 100644
@@ -992,7 +992,7 @@ index 0000000..8e95206
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at
 new file mode 100644
-index 0000000..d275d4d
+index 0000000..071fd74
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i
 new file mode 100644
@@ -1004,7 +1004,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab
 new file mode 100644
-index 0000000..82e37cd
+index 0000000..e914430
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream
 new file mode 100644
@@ -1020,7 +1020,7 @@ index 0000000..c944a8a
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at
 new file mode 100644
-index 0000000..3efec92
+index 0000000..2859fbb
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i
 new file mode 100644
@@ -1032,7 +1032,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab
 new file mode 100644
-index 0000000..0cb1c44
+index 0000000..eeb01ae
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream
 new file mode 100644
@@ -1048,7 +1048,7 @@ index 0000000..6a294aa
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at
 new file mode 100644
-index 0000000..0981e05
+index 0000000..fc89802
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i
 new file mode 100644
@@ -1116,16 +1116,16 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/counters.tab b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/counters.tab
 new file mode 100644
-index 0000000..1911a39
+index 0000000..0578566
 --- /dev/null
 +++ b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/counters.tab
 @@ -0,0 +1,2 @@
-+25
++26
 +0
 \ No newline at end of file
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab
 new file mode 100644
-index 0000000..9f2b154
+index 0000000..ab2797a
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream
 new file mode 100644
@@ -1141,7 +1141,7 @@ index 0000000..6a294aa
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at
 new file mode 100644
-index 0000000..ae69ecd
+index 0000000..c5f71a0
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i
 new file mode 100644
@@ -1153,27 +1153,27 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab
 new file mode 100644
-index 0000000..ece0279
+index 0000000..90f60d1
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream
 new file mode 100644
-index 0000000..9a50599
+index 0000000..fc63768
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len
 new file mode 100644
-index 0000000..1df5122
+index 0000000..6cf2665
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len
 new file mode 100644
-index 0000000..42df8b9
+index 0000000..be9fd94
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at
 new file mode 100644
-index 0000000..e7a311c
+index 0000000..e55bd67
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i
 new file mode 100644
-index 0000000..ea39692
+index 0000000..83c250d
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i.len b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i.len
 new file mode 100644
@@ -1181,27 +1181,27 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab
 new file mode 100644
-index 0000000..9d0d8be
+index 0000000..c21dc00
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream
 new file mode 100644
-index 0000000..0e52ae9
+index 0000000..f038fa1
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len
 new file mode 100644
-index 0000000..799c94d
+index 0000000..8722d76
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.len b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.len
 new file mode 100644
-index 0000000..07a7d59
+index 0000000..981d539
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at
 new file mode 100644
-index 0000000..5848102
+index 0000000..6d8e3c8
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i
 new file mode 100644
-index 0000000..6b1869e
+index 0000000..24df78b
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len
 new file mode 100644
@@ -1209,7 +1209,7 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/last-build.bin b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/last-build.bin
 new file mode 100644
-index 0000000..01fcbbb
+index 0000000..127e225
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/cacheable/last-build.bin differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin b/node_modules/@capacitor-community/admob/android/build/kotlin/compileDebugKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin
 new file mode 100644
@@ -1371,11 +1371,11 @@ index 0000000..06ba36a
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/tmp/kotlin-classes/debug/com/getcapacitor/community/admob/nativeads/NativeAdPluginEvents.class differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/tmp/kotlin-classes/debug/com/getcapacitor/community/admob/nativeads/PluginNativeAdView$Companion.class b/node_modules/@capacitor-community/admob/android/build/tmp/kotlin-classes/debug/com/getcapacitor/community/admob/nativeads/PluginNativeAdView$Companion.class
 new file mode 100644
-index 0000000..59655d9
+index 0000000..f64ccdc
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/tmp/kotlin-classes/debug/com/getcapacitor/community/admob/nativeads/PluginNativeAdView$Companion.class differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/tmp/kotlin-classes/debug/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.class b/node_modules/@capacitor-community/admob/android/build/tmp/kotlin-classes/debug/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.class
 new file mode 100644
-index 0000000..f01a1b7
+index 0000000..6c5d9ac
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/tmp/kotlin-classes/debug/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.class differ
 diff --git a/node_modules/@capacitor-community/admob/android/build/tmp/kotlin-classes/debug/com/getcapacitor/community/admob/rewarded/RewardAdPluginEvents.class b/node_modules/@capacitor-community/admob/android/build/tmp/kotlin-classes/debug/com/getcapacitor/community/admob/rewarded/RewardAdPluginEvents.class
 new file mode 100644
@@ -1410,10 +1410,37 @@ new file mode 100644
 index 0000000..c3037ed
 Binary files /dev/null and b/node_modules/@capacitor-community/admob/android/build/tmp/kotlin-classes/debug/com/getcapacitor/community/admob/rewardedinterstitial/models/SsvInfo.class differ
 diff --git a/node_modules/@capacitor-community/admob/android/src/main/java/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.kt b/node_modules/@capacitor-community/admob/android/src/main/java/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.kt
-index 9abfab3..4c3760c 100644
+index 9abfab3..4e66aa6 100644
 --- a/node_modules/@capacitor-community/admob/android/src/main/java/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.kt
 +++ b/node_modules/@capacitor-community/admob/android/src/main/java/com/getcapacitor/community/admob/nativeads/PluginNativeAdView.kt
-@@ -109,41 +109,88 @@ internal class PluginNativeAdView private constructor(
+@@ -43,7 +43,16 @@ internal class PluginNativeAdView private constructor(
+     private fun bindAssets(nativeAd: NativeAd, isSmall: Boolean) {
+         val content = LinearLayout(context).apply {
+             orientation = LinearLayout.VERTICAL
+-            setPadding(pixels(12), pixels(12), pixels(12), pixels(12))
++            setPadding(
++              pixels(if (isSmall) 8 else 12),
++              pixels(if (isSmall) 8 else 12),
++              pixels(if (isSmall) 8 else 12),
++              pixels(if (isSmall) 8 else 12),
++            )
++
++            if (isSmall) {
++              gravity = Gravity.CENTER_VERTICAL
++            }
+         }
+         view.addView(
+             content,
+@@ -64,7 +73,7 @@ internal class PluginNativeAdView private constructor(
+             details,
+             LinearLayout.LayoutParams(
+                 ViewGroup.LayoutParams.MATCH_PARENT,
+-                if (isSmall) ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT,
++                ViewGroup.LayoutParams.WRAP_CONTENT,
+             ),
+         )
+ 
+@@ -109,41 +118,94 @@ internal class PluginNativeAdView private constructor(
          if (body.visibility == View.VISIBLE) view.bodyView = body
      }
  
@@ -1495,6 +1522,12 @@ index 9abfab3..4c3760c 100644
 +                colorStyle("callToActionBackgroundColor", Color.rgb(33, 150, 243))
 +            )
              visibility = if (nativeAd.callToAction == null) View.GONE else View.VISIBLE
++            includeFontPadding = false
++            minHeight = 0
++            minWidth = 0
++            minimumHeight = 0
++            setPadding(pixels(8), 0, pixels(8), 0)
++            gravity = Gravity.CENTER
          }
 +
          footer.addView(
@@ -1502,7 +1535,7 @@ index 9abfab3..4c3760c 100644
 -            LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, pixels(if (isSmall) 32 else 40)),
 +            LinearLayout.LayoutParams(
 +                ViewGroup.LayoutParams.WRAP_CONTENT,
-+                pixels(if (isSmall) 32 else 40),
++                pixels(if (isSmall) 40 else 40),
 +            ),
          )
 +

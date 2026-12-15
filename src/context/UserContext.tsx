@@ -236,7 +236,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
    if (!user || categorylessId === undefined) {
     return (
       <div style={{ padding: 50, color: "white" }}>
-        Loading user context...
+        
       </div>
     );
   }

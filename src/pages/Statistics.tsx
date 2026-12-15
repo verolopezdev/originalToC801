@@ -3,7 +3,11 @@ import { db, Expense, Category } from '../db';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useIonViewDidEnter, useIonViewWillLeave } from '@ionic/react';
 import { useTranslation } from 'react-i18next';
-
+import { Capacitor } from '@capacitor/core';
+import { NativeAdTemplate } from '@capacitor-community/admob';
+import { useUser } from '../context/UserContext';
+import NativeAdSlot from '../components/NativeAdSlot';
+import NativeAdManager from '../services/NativeAdManager';
 
 // Custom hooks
 import useScrollToTop from '../hooks/useScrollToTop';
@@ -53,9 +57,12 @@ import '../Main.css';
 import './Statistics.css';
 
 const ranges = ["1M", "2M", "YTD", "12M"];
+const STATISTICS_FEED_ID = 'statistics-feed';
+const STATISTICS_AD_SLOT_KEY = 'statistics-chart-ad';
 
 const statistics: React.FC = () => {
   const { t, i18n } = useTranslation();
+  const { user } = useUser();
   const contentRef = useScrollToTop(); 
   const router = useIonRouter();
 
@@ -100,6 +107,45 @@ const statistics: React.FC = () => {
 
   const [year, setYear] = useState<number>(currentYear);
   const [month, setMonth] = useState<number>(currentMonthIndex);
+  const [statisticsAdFeedReady, setStatisticsAdFeedReady] = useState(false);
+
+  // Create small native ad when Statistics becomes visible
+  useIonViewDidEnter(() => {
+    const setupAd = async () => {
+      setStatisticsAdFeedReady(false);
+
+      if (user?.isPremium || !Capacitor.isNativePlatform()) {
+        return;
+      }
+
+      const feed = await NativeAdManager.createFeed({
+        feedId: STATISTICS_FEED_ID,
+        template: NativeAdTemplate.Small,
+        isPremium: Boolean(user?.isPremium),
+        isTesting: true,
+      });
+
+      if (feed) {
+        setStatisticsAdFeedReady(true);
+      }
+    };
+
+    void setupAd();
+  });
+
+  // Destroy feed when leaving Statistics
+  useIonViewWillLeave(() => {
+    setStatisticsAdFeedReady(false);
+    void NativeAdManager.destroyFeed(STATISTICS_FEED_ID);
+  });
+
+  // Hide and destroy ad if user becomes premium
+  useEffect(() => {
+    if (user?.isPremium) {
+      setStatisticsAdFeedReady(false);
+      void NativeAdManager.destroyFeed(STATISTICS_FEED_ID);
+    }
+  }, [user?.isPremium]);
 
   const getMonthName = (date: Date) =>
     new Intl.DateTimeFormat(i18n.language, { month: "long" }).format(date);
@@ -396,6 +442,15 @@ const statistics: React.FC = () => {
                 </div>
                 <span className='date-range-title'>{dateRangeTitle}</span>
               </div>
+
+              {/* Small native ad before chart */}
+              {statisticsAdFeedReady && (
+                <NativeAdSlot
+                  feedId={STATISTICS_FEED_ID}
+                  slotKey={STATISTICS_AD_SLOT_KEY}
+                  size="small"
+                />
+              )}
               
               {/* Chart bar */}
               <div className='chart-bar'>

@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { useUser } from '../context/UserContext'; // Import the useUser hook
 import { useTranslation } from 'react-i18next';
+import NativeAdManager from '../services/NativeAdManager';
 
 // Ionic components
 import {
@@ -78,7 +79,15 @@ const Menu: React.FC = () => {
   };
 
   return (
-    <IonMenu contentId="main" menuId="appMenu" type="overlay" side="end" swipeGesture={false}>
+    <IonMenu 
+      contentId="main" 
+      menuId="appMenu" 
+      type="overlay" 
+      side="end" 
+      swipeGesture={false}
+      onIonWillOpen={() => NativeAdManager.openOverlay('appMenu')}
+      onIonDidClose={() => NativeAdManager.closeOverlay('appMenu')}
+    >
       <IonContent>
         <IonGrid style={{height: '100%', display: 'flex', flexDirection: 'column'}}>
           {/* Avatar Profile */}

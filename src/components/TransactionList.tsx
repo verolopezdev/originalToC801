@@ -116,10 +116,10 @@ const TransactionList: React.FC<Props> = ({
                   {...(exp.seriesId ? { autoLogged: exp.autoLogged } : {})}
                 />
           
-                {index === 4 && nativeAdFeedId && nativeAdSlotKey && (
+                {(index + 1) % 8 === 0 && nativeAdFeedId && nativeAdSlotKey && (
                   <NativeAdSlot
                     feedId={nativeAdFeedId}
-                    slotKey={nativeAdSlotKey}
+                    slotKey={`${nativeAdSlotKey}-${index}`}
                     size="small"
                   />
                 )}

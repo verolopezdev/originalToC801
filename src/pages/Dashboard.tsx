@@ -34,7 +34,6 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useExpense } from '../context/ExpenseContext';
 
 // Services
-import { initializeAdMob } from '../services/Admob';
 import NativeAdManager from '../services/NativeAdManager';
 
 // Utilities

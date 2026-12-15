@@ -10,7 +10,7 @@ import { IntervalProvider } from "./context/IntervalContext";
 import { TripProvider } from "./context/TripContext";
 
 import Menu from "./components/Menu";
-import AdMobInitializer from './components/AdMobInitializer';
+import AdMobInitializer from './components/AdmobInitializer';
 
 import Accounts from "./pages/Accounts";
 import Activity from "./pages/Activity";

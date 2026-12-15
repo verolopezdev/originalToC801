@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { useHistory } from 'react-router-dom';
+import NativeAdManager from '../../services/NativeAdManager';
 
 import {
   IonModal,
@@ -12,11 +13,6 @@ import {
   IonIcon,
   IonContent,
   IonFooter,
-  IonAccordionGroup,
-  IonAccordion,
-  IonItem,
-  IonLabel,
-  IonList,
 } from '@ionic/react';
 
 import {
@@ -171,6 +167,12 @@ const PremiumFeaturesModal: React.FC<PremiumFeaturesModalProps> = ({
         onDidDismiss();
       }}
       className="premium-features-modal"
+      onIonModalWillPresent={() =>
+        NativeAdManager.openOverlay('myModal')
+      }
+      onIonModalDidDismiss={() =>
+        NativeAdManager.closeOverlay('myModal')
+      }
     >
       <IonHeader className="ion-no-border">
         <IonToolbar>

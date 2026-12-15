@@ -3,6 +3,17 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db';
 import { useTranslation } from 'react-i18next';
 import dayjs, { Dayjs } from "dayjs";
+import { Capacitor } from '@capacitor/core';
+
+import {
+  useIonViewDidEnter,
+  useIonViewWillLeave,
+} from '@ionic/react';
+
+import { NativeAdTemplate } from '@capacitor-community/admob';
+
+import NativeAdManager from '../services/NativeAdManager';
+import NativeAdSlot from '../components/NativeAdSlot';
 
 // Custom hooks
 import useScrollToTop from '../hooks/useScrollToTop';
@@ -58,6 +69,9 @@ const appPages: AppPage[] = [
   { title: 'activity', url: '/app/activity', icon: cash }
 ];
 
+const TRANSACTIONS_FEED_ID = 'transactions-feed';
+const TRANSACTIONS_AD_SLOT_KEY = 'transactions-inline-ad';
+
 
 const Activity: React.FC = () => {
   const contentRef = useScrollToTop();
@@ -73,6 +87,8 @@ const Activity: React.FC = () => {
   );
   const [selectedCardId, setSelectedCardId] = useState<string>('');
   const [viewMode, setViewMode] = useState<"date" | "category">("date");
+
+  const [transactionAdFeedReady, setTransactionAdFeedReady] = useState(false);
 
   useEffect(() => {
     setCurrentDate(prev => prev.locale(i18n.language));
@@ -179,6 +195,53 @@ const Activity: React.FC = () => {
     setViewMode((prev) => (prev === 'date' ? 'category' : 'date'));
   };
 
+  // --------------------------------------------------
+  // Native Ad: create feed
+  // --------------------------------------------------
+
+  useIonViewDidEnter(() => {
+    if (user?.isPremium || !Capacitor.isNativePlatform()) {
+      return;
+    }
+
+    const createFeed = async () => {
+      const smallFeed = await NativeAdManager.createFeed({
+        feedId: TRANSACTIONS_FEED_ID,
+        template: NativeAdTemplate.Small,
+        isPremium: Boolean(user?.isPremium),
+        isTesting: true,
+      });
+
+      if (smallFeed) {
+        setTransactionAdFeedReady(true);
+      }
+    };
+
+    void createFeed();
+  });
+
+  // --------------------------------------------------
+  // Native Ad: destroy feed when leaving Activity
+  // --------------------------------------------------
+
+  useIonViewWillLeave(() => {
+    setTransactionAdFeedReady(false);
+
+    void NativeAdManager.destroyFeed(TRANSACTIONS_FEED_ID);
+  });
+
+  // --------------------------------------------------
+  // Native Ad: remove feed for premium users
+  // --------------------------------------------------
+
+  useEffect(() => {
+    if (user?.isPremium) {
+      setTransactionAdFeedReady(false);
+
+      void NativeAdManager.destroyFeed(TRANSACTIONS_FEED_ID);
+    }
+  }, [user?.isPremium]);
+
   return (
     <IonPage>
       <IonHeader className='page-header ion-no-border'>
@@ -231,11 +294,15 @@ const Activity: React.FC = () => {
 
               <div className='mb-60'>
               {viewMode === "date" ? (
-                <TransactionList           
-                  selectedInterval={selectedInterval}   
+                <TransactionList
+                  selectedInterval={selectedInterval}
                   start={start}
                   end={end}
-                  accountId={selectedCardId} 
+                  accountId={selectedCardId}
+                  nativeAdFeedId={
+                    transactionAdFeedReady ? TRANSACTIONS_FEED_ID : undefined
+                  }
+                  nativeAdSlotKey={TRANSACTIONS_AD_SLOT_KEY}
                 />
               ) : (
                 <TransactionListByCategory  
@@ -245,6 +312,10 @@ const Activity: React.FC = () => {
                   end={end}
                   accountId={selectedCardId} 
                   upToToday={true}
+                  nativeAdFeedId={
+                    transactionAdFeedReady ? TRANSACTIONS_FEED_ID : undefined
+                  }
+                  nativeAdSlotKey="activity-category-inline-ad"
                 />
               )}
               </div>

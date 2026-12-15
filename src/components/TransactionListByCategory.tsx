@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from 'react-i18next';
 
+import NativeAdSlot from './NativeAdSlot';
+
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, ParsedExpense } from "../db";
 import { Dayjs } from "dayjs";
@@ -54,6 +56,8 @@ interface Props {
   selectedDate: Dayjs;
   accountId?: string;
   upToToday?: boolean;
+  nativeAdFeedId?: string;
+  nativeAdSlotKey?: string;
 }
 
 // Set minimum loading time (in milliseconds)
@@ -66,6 +70,8 @@ const TransactionListByCategory: React.FC<Props> = ({
   selectedDate,
   accountId,
   upToToday,
+  nativeAdFeedId,
+  nativeAdSlotKey,
 }) => {
   const { t } = useTranslation();
   
@@ -220,7 +226,7 @@ const TransactionListByCategory: React.FC<Props> = ({
 
   return (
     <IonAccordionGroup multiple={false}>
-      {groupedExpenses.map(({ categoryId, expenses, total, subcategories }) => {
+      {groupedExpenses.map(({ categoryId, expenses, total, subcategories }, index) => {
         const category = getCategory(categoryId);
         if (!category) return null;
         const percentage = formatPercentage(total, grandTotal);
@@ -273,85 +279,96 @@ const TransactionListByCategory: React.FC<Props> = ({
         );
         
         return (
-          <IonAccordion 
-            key={categoryId} 
-            value={`cat-${categoryId}`} 
-            
-          >
-            {/* Category Header */}
-            <IonItem slot="header" className="transaction-category__item">
-              <div className="transaction-category__icon">
-                <div className="transaction-category__left-col">
-                  <CategoryIcon
-                    iconName={category?.categoryIcon || "help-circle"}
-                    categoryColor={category?.categoryColor || "#ccc"}
-                    isTransaction={true}
-                  />
-                </div>
-                <div className="transaction-category__center-col">
-                  <div className="transaction-category__wrapper">
-                    {category.categoryId !== ''
-                      ? category.categoryName
-                      : t('categories.no_cat')}
-                    <span className="transaction-category__percentage">({percentage})</span>
-                  </div>
-                  <div className="flex">
-                    <FormatAmount
-                      amount={total / 100}
-                      currencyCode={currency.defaultCurrency.code}
+          <React.Fragment key={categoryId}>
+            <IonAccordion 
+              key={categoryId} 
+              value={`cat-${categoryId}`} 
+              
+            >
+              {/* Category Header */}
+              <IonItem slot="header" className="transaction-category__item">
+                <div className="transaction-category__icon">
+                  <div className="transaction-category__left-col">
+                    <CategoryIcon
+                      iconName={category?.categoryIcon || "help-circle"}
+                      categoryColor={category?.categoryColor || "#ccc"}
+                      isTransaction={true}
                     />
                   </div>
+                  <div className="transaction-category__center-col">
+                    <div className="transaction-category__wrapper">
+                      {category.categoryId !== ''
+                        ? category.categoryName
+                        : t('categories.no_cat')}
+                      <span className="transaction-category__percentage">({percentage})</span>
+                    </div>
+                    <div className="flex">
+                      <FormatAmount
+                        amount={total / 100}
+                        currencyCode={currency.defaultCurrency.code}
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </IonItem>
-  
-            {/* Category Content (Conditional Rendering) */}
-            <div slot="content" className="category-content-wrapper">
-              {isDefaultOnly ? (
-                // SCENARIO 1: Only "No subcategory" exists. Render expenses directly.
-                renderExpenseRows(expenses)
-              ) : (
-                // SCENARIO 2: Multiple subcategories exist. Render the nested accordion group.
-                <IonAccordionGroup  multiple={false}>
-                  {subcategories.map(({ subcategoryId, expenses: subExpenses, total: subTotal }) => {
-                    const subcategory = getSubcategory(subcategoryId);
-                    const subcategoryName = subcategoryId !== '' && subcategory 
-                      ? subcategory.subcategoryName
-                      : t('categories.no_subcat');
-                    
-                    return (
-                      <IonAccordion 
-                        key={subcategoryId} 
-                        value={`subcat-${subcategoryId}`}
-                        toggle-icon-slot="start"
-                        className="transaction-subcategory__item"
-                      >
-                        {/* Subcategory Header */}
-                        <IonItem slot="header" className="transaction-subcategory__header">
-                          <div className="transaction-category__note-group subcategory-name-group">
-                            <span className="transaction-category__note">
-                              {subcategoryName}
-                            </span>
-                          </div>
-                          <div className="transaction-category__amount subcategory-amount">
-                            <FormatAmount
-                              amount={subTotal / 100}
-                              currencyCode={currency.defaultCurrency.code}
-                            />
-                          </div>
-                        </IonItem>
+              </IonItem>
     
-                        {/* Subcategory Content (Individual Expenses) */}
-                        <div slot="content">
-                          {renderExpenseRows(subExpenses)}
-                        </div>
-                      </IonAccordion>
-                    );
-                  })}
-                </IonAccordionGroup>
-              )}
-            </div>
-          </IonAccordion>
+              {/* Category Content (Conditional Rendering) */}
+              <div slot="content" className="category-content-wrapper">
+                {isDefaultOnly ? (
+                  // SCENARIO 1: Only "No subcategory" exists. Render expenses directly.
+                  renderExpenseRows(expenses)
+                ) : (
+                  // SCENARIO 2: Multiple subcategories exist. Render the nested accordion group.
+                  <IonAccordionGroup  multiple={false}>
+                    {subcategories.map(({ subcategoryId, expenses: subExpenses, total: subTotal }) => {
+                      const subcategory = getSubcategory(subcategoryId);
+                      const subcategoryName = subcategoryId !== '' && subcategory 
+                        ? subcategory.subcategoryName
+                        : t('categories.no_subcat');
+                      
+                      return (
+                        <IonAccordion 
+                          key={subcategoryId} 
+                          value={`subcat-${subcategoryId}`}
+                          toggle-icon-slot="start"
+                          className="transaction-subcategory__item"
+                        >
+                          {/* Subcategory Header */}
+                          <IonItem slot="header" className="transaction-subcategory__header">
+                            <div className="transaction-category__note-group subcategory-name-group">
+                              <span className="transaction-category__note">
+                                {subcategoryName}
+                              </span>
+                            </div>
+                            <div className="transaction-category__amount subcategory-amount">
+                              <FormatAmount
+                                amount={subTotal / 100}
+                                currencyCode={currency.defaultCurrency.code}
+                              />
+                            </div>
+                          </IonItem>
+      
+                          {/* Subcategory Content (Individual Expenses) */}
+                          <div slot="content">
+                            {renderExpenseRows(subExpenses)}
+                          </div>
+                        </IonAccordion>
+                      );
+                    })}
+                  </IonAccordionGroup>
+                )}
+              </div>
+            </IonAccordion>
+
+            {/* Native ad after the fifth category */}
+            {(index + 1) % 5 === 0 && nativeAdFeedId && nativeAdSlotKey && (
+              <NativeAdSlot
+                feedId={nativeAdFeedId}
+                slotKey={`${nativeAdSlotKey}-${index}`}
+                size="small"
+              />
+            )}
+          </React.Fragment>
         );
       })}
     </IonAccordionGroup>

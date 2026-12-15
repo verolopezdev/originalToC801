@@ -19,6 +19,12 @@ class NativeAdManager {
   private pending = new Map<string, Promise<NativeAdFeed | null>>();
   private generations = new Map<string, number>();
 
+  // Tracks all currently open menus and modals.
+  private activeOverlays = new Set<string>();
+
+  // Prevents unnecessary pause/resume calls.
+  private overlayPaused = false;
+
   async createFeed(config: FeedConfig): Promise<NativeAdFeed | null> {
     const {
       feedId,
@@ -63,6 +69,18 @@ class NativeAdManager {
         this.feeds.set(feedId, feed);
 
         console.log(`[AdMob] Feed created: ${feedId}`);
+
+        // Pause newly created feeds if an overlay is open.
+        if (this.activeOverlays.size > 0) {
+          try {
+            await feed.pause();
+          } catch (error) {
+            console.error(
+              `[AdMob] Failed to pause new feed: ${feedId}`,
+              error
+            );
+          }
+        }
 
         return feed;
       } catch (error) {
@@ -115,14 +133,55 @@ class NativeAdManager {
     );
   }
 
+  // Pause all currently existing feeds.
   async pauseAll(): Promise<void> {
     await Promise.all(
-      Array.from(this.feeds.values()).map(feed => feed.pause())
+      Array.from(this.feeds.values()).map(async feed => {
+        try {
+          await feed.pause();
+        } catch (error) {
+          console.error('[AdMob] Failed to pause feed:', error);
+        }
+      })
     );
   }
 
+  // Resume all currently existing feeds.
   resumeAll(): void {
-    this.feeds.forEach(feed => feed.resume());
+    this.feeds.forEach(feed => {
+      try {
+        feed.resume();
+      } catch (error) {
+        console.error('[AdMob] Failed to resume feed:', error);
+      }
+    });
+  }
+
+  // Register an open overlay.
+  openOverlay(id: string): void {
+    const wasEmpty = this.activeOverlays.size === 0;
+
+    this.activeOverlays.add(id);
+
+    if (wasEmpty && this.activeOverlays.size > 0) {
+      this.overlayPaused = true;
+      void this.pauseAll();
+    }
+  }
+
+  // Register a closed overlay.
+  closeOverlay(id: string): void {
+    this.activeOverlays.delete(id);
+
+    if (this.activeOverlays.size === 0 && this.overlayPaused) {
+      this.overlayPaused = false;
+      this.resumeAll();
+    }
+  }
+
+  // Useful for checking overlay state.
+  hasOpenOverlays(): boolean {
+    return this.activeOverlays.size > 0;
   }
 }
 

@@ -1,7 +1,8 @@
-import React from 'react';
+
+import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, ParsedExpense } from '../db';
+import { db } from '../db';
 import { Dayjs } from 'dayjs';
 
 // App components
@@ -14,11 +15,11 @@ import './TransactionItem.css';
 
 interface Props {
   selectedInterval: "weekly" | "monthly" | "yearly";
-  start: Dayjs; 
-  end: Dayjs;   
+  start: Dayjs;
+  end: Dayjs;
   reverse?: boolean;
   accountId?: string;
-  fixedLimit?: number; // Optional: if set, loads only this many records (e.g., 10 for Dashboard)
+  fixedLimit?: number;
   nativeAdFeedId?: string;
   nativeAdSlotKey?: string;
 }
@@ -34,75 +35,98 @@ const TransactionList: React.FC<Props> = ({
   nativeAdSlotKey,
 }) => {
   const { t } = useTranslation();
-  
-  // Use the fixedLimit value, or null if loading all transactions
+
   const limit = fixedLimit || null;
 
-  // 1. Fetch expenses reactively using useLiveQuery.
-  // It automatically re-runs when db.expenses changes (including after a Dexie Cloud sync).
   const expenses = useLiveQuery(async () => {
     const allResults = await db.expenses
       .where("expenseDate")
-      .between(start.toISOString(), end.toISOString(), true, false) 
+      .between(start.toISOString(), end.toISOString(), true, false)
       .and(exp => exp.isActive === 1)
       .sortBy("expenseDate");
-    
+
     const filtered = accountId
       ? allResults.filter(exp => exp.accountId === accountId)
       : allResults;
 
     const ordered = reverse ? filtered.reverse() : filtered;
 
-    const limitedResults = limit 
-      ? ordered.slice(0, limit) 
+    const limitedResults = limit
+      ? ordered.slice(0, limit)
       : ordered;
 
     return limitedResults.map(exp => ({
       ...exp,
-      expenseDate: new Date(exp.expenseDate), 
+      expenseDate: new Date(exp.expenseDate),
     }));
-  }, [start, end, accountId, reverse, limit]); // Re-query when these dependencies change
+  }, [
+    start.valueOf(),
+    end.valueOf(),
+    accountId,
+    reverse,
+    limit,
+  ]);
 
-  // Lookups (already using useLiveQuery)
   const categories = useLiveQuery(() => db.categories.toArray());
   const subcategories = useLiveQuery(() => db.subcategories.toArray());
   const accounts = useLiveQuery(() => db.accounts.toArray());
 
-  const getCategory = (categoryId: string) => categories?.find(c => c.categoryId === categoryId);
-  const getSubcategory = (subcategoryId: string) => subcategories?.find(sc => sc.subcategoryId === subcategoryId);
-  const getAccountName = (accountId: string) => accounts?.find(ac => ac.accountId === accountId);
+  // Keep the last successfully loaded expense list.
+  const previousExpenses = useRef<typeof expenses>(undefined);
 
-  // useLiveQuery returns `undefined` initially while loading data
-  const hasLoaded = expenses !== undefined;
+  if (expenses !== undefined) {
+    previousExpenses.current = expenses;
+  }
+
+  const displayedExpenses = expenses ?? previousExpenses.current;
+
+  const getCategory = (categoryId: string) =>
+    categories?.find(c => c.categoryId === categoryId);
+
+  const getSubcategory = (subcategoryId: string) =>
+    subcategories?.find(sc => sc.subcategoryId === subcategoryId);
+
+  const getAccountName = (accountId: string) =>
+    accounts?.find(ac => ac.accountId === accountId);
 
   return (
     <div>
-      {/* Conditionally show loading indicator or transactions */}
-      {hasLoaded && (
-        expenses.length > 0 ? (
-          expenses.map((exp, index) => {
+      {displayedExpenses !== undefined && (
+        displayedExpenses.length > 0 ? (
+          displayedExpenses.map((exp, index) => {
             const category = getCategory(exp.categoryId);
             const subcategory = getSubcategory(exp.subcategoryId);
-            const accountName = getAccountName(exp.accountId)?.accountName || '';
-          
+            const accountName =
+              getAccountName(exp.accountId)?.accountName || '';
+
             const amount =
               exp.expenseAmountAlt > 0 ? exp.expenseAmountAlt :
               exp.expenseAmountTrip > 0 ? exp.expenseAmountTrip :
               exp.expenseAmountDefault;
-          
+
             const categoryDisplayName = category
               ? category.systemCategory
                 ? t(`categories.${category.categoryName}`)
                 : category.categoryName
               : "";
-          
+
             return (
               <React.Fragment key={exp.expenseId}>
                 <TransactionItem
                   isActive={exp.isActive}
-                  categoryIcon={subcategory?.subcategoryIcon || category?.categoryIcon || ""}
-                  categoryColor={subcategory?.subcategoryColor || category?.categoryColor || ""}
-                  categoryName={subcategory?.subcategoryName || categoryDisplayName || "Unknown"}
+                  categoryIcon={
+                    subcategory?.subcategoryIcon ||
+                    category?.categoryIcon || ""
+                  }
+                  categoryColor={
+                    subcategory?.subcategoryColor ||
+                    category?.categoryColor || ""
+                  }
+                  categoryName={
+                    subcategory?.subcategoryName ||
+                    categoryDisplayName ||
+                    "Unknown"
+                  }
                   accountName={accountName}
                   expenseNote={exp.expenseNote}
                   expenseId={exp.expenseId}
@@ -113,16 +137,20 @@ const TransactionList: React.FC<Props> = ({
                   installmentIndex={exp.installmentIndex}
                   totalInstallments={exp.totalInstallments}
                   owner={exp.owner}
-                  {...(exp.seriesId ? { autoLogged: exp.autoLogged } : {})}
+                  {...(exp.seriesId
+                    ? { autoLogged: exp.autoLogged }
+                    : {})}
                 />
-          
-                {(index + 1) % 8 === 0 && nativeAdFeedId && nativeAdSlotKey && (
-                  <NativeAdSlot
-                    feedId={nativeAdFeedId}
-                    slotKey={`${nativeAdSlotKey}-${index}`}
-                    size="small"
-                  />
-                )}
+
+                {(index + 1) % 8 === 0 &&
+                  nativeAdFeedId &&
+                  nativeAdSlotKey && (
+                    <NativeAdSlot
+                      feedId={nativeAdFeedId}
+                      slotKey={`${nativeAdSlotKey}-${exp.expenseId}`}
+                      size="small"
+                    />
+                  )}
               </React.Fragment>
             );
           })

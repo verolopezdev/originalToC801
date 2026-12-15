@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
+import NativeAdSlot from './NativeAdSlot';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, Expense, Category, Subcategory, ParsedExpense, RecurringSeries } from '../db';
 import dayjs, { Dayjs } from 'dayjs';
@@ -37,6 +37,9 @@ interface Props {
   scroll: boolean;
   highlightActive: boolean;
   onEstimatedTotalChange?: (total: number) => void;
+  // Native ads
+  nativeAdFeedId?: string;
+  nativeAdSlotKey?: string;
 }
 
 
@@ -47,7 +50,9 @@ const PlannerList: React.FC<Props> = ({
 	onTodayRendered,
   scroll,
   highlightActive,
-  onEstimatedTotalChange
+  onEstimatedTotalChange,
+  nativeAdFeedId,
+  nativeAdSlotKey
 }) => {
   const { t } = useTranslation();
   
@@ -155,106 +160,156 @@ const PlannerList: React.FC<Props> = ({
   
   
   return (
-		<div className='mt-0'>
-			{expenses.length > 0 ? (
-					Object.entries(
-						expenses
-							.filter(exp => exp.isActive !== 2)   // 🚀 exclude inactive ones
-							.reduce((acc, exp) => {
-								const dateKey = dayjs(exp.expenseDate).startOf('day').format('YYYY-MM-DD');
-								acc[dateKey] = acc[dateKey] || [];
-								acc[dateKey].push({
-									...exp,
-									expenseDate: new Date(exp.expenseDate)
-								});
-								return acc;
-							}, {} as Record<string, ParsedExpense[]>)
-						).map(([dateStr, group]) => {
-							const isSelectedDate = dayjs(dateStr).isSame(currentDate, 'day');
-
-              // 🚨 The class calculation now depends on the new dedicated prop
-              const finalHighlightClass = isSelectedDate && highlightActive 
-              ? 'selectedDay-divider' 
-              : '';
-
-              return (
-                <React.Fragment key={dateStr}>
-                  <IonItemDivider 
-                      // Apply the class directly to the divider
-                      className={`planner-divider ${finalHighlightClass}`}  
-                      
-                      // The ref is still based on the SCROLL prop (which only triggers once)
-                      ref={(el) => {
-                        if (isSelectedDate && scroll && el) {
-                          targetRef.current = el as unknown as HTMLDivElement; 
-                          onTodayRendered?.(); 
-                        }
-                      }}
-                  >
-										<FormattedDate date={dayjs(dateStr, 'YYYY-MM-DD').toDate()} format="fullNoYear" />
-									</IonItemDivider>
-									{group.map((exp, idx) => {
-										const category = getCategory(exp.categoryId);
-										const subcategory = getSubcategory(exp.subcategoryId);
-										const accountName = getAccountName(exp.accountId)?.accountName || '';
-										const amount = 
-											exp.expenseAmountAlt > 0 ? exp.expenseAmountAlt :
-											exp.expenseAmountTrip > 0 ? exp.expenseAmountTrip :
-											exp.expenseAmountDefault;
-
-                    // ⭐️ NEW LOGIC: Check if the expense is projected (today or in the future)
-                    const isProjected = dayjs(exp.expenseDate).startOf('day').isSameOrAfter(todayStart);
-
-                    // Initialize estimatedAmount and autologged to default values (0 and false/undefined)
-                    let estimatedAmount: number | undefined = undefined;
-                    let autoLogged: boolean | undefined = undefined;
-
-                    // Apply the fields ONLY if it is a projected item
-                    if (isProjected && exp.seriesId && recurringSeriesMap[exp.seriesId]) {
-                        const series = recurringSeriesMap[exp.seriesId];
-                        estimatedAmount = series.estimatedAmount;
-                        autoLogged = series.logAutomatically; 
+    <div className='mt-0'>
+      {expenses.length > 0 ? (
+        (() => {
+          // Count expenses across all date groups
+          let expenseIndex = 0;
+  
+          return Object.entries(
+            expenses
+              .filter(exp => exp.isActive !== 2)
+              .reduce((acc, exp) => {
+                const dateKey = dayjs(exp.expenseDate)
+                  .startOf('day')
+                  .format('YYYY-MM-DD');
+  
+                acc[dateKey] = acc[dateKey] || [];
+  
+                acc[dateKey].push({
+                  ...exp,
+                  expenseDate: new Date(exp.expenseDate)
+                });
+  
+                return acc;
+              }, {} as Record<string, ParsedExpense[]>)
+          ).map(([dateStr, group]) => {
+  
+            const isSelectedDate = dayjs(dateStr).isSame(currentDate, 'day');
+  
+            const finalHighlightClass =
+              isSelectedDate && highlightActive
+                ? 'selectedDay-divider'
+                : '';
+  
+            return (
+              <React.Fragment key={dateStr}>
+  
+                <IonItemDivider
+                  className={`planner-divider ${finalHighlightClass}`}
+                  ref={(el) => {
+                    if (isSelectedDate && scroll && el) {
+                      targetRef.current = el as unknown as HTMLDivElement;
+                      onTodayRendered?.();
                     }
-
-                    const categoryDisplayName = category
-                      ? category.systemCategory
-                        ? t(`categories.${category.categoryName}`)
-                        : category.categoryName
-                      : "";
-
-										return (
-											<TransactionItem		
-												key={`${exp.expenseId}-${idx}`}
-												categoryIcon={subcategory?.subcategoryIcon || category?.categoryIcon || ""}
-												categoryColor={subcategory?.subcategoryColor || category?.categoryColor || ""}  
-												categoryName={subcategory?.subcategoryName || categoryDisplayName || "Unknown"}
-												accountName={accountName}
-												expenseNote={exp.expenseNote}
-												expenseId={exp.expenseId}
-												expenseAmount={amount}
-												expenseDate={exp.expenseDate}
-												expenseCurrencyCode={exp.expenseCurrencyCode}
-												tripId={exp.tripId}
-												installmentIndex={exp.installmentIndex}
-												totalInstallments={exp.totalInstallments}
-												planner={true}
-												isActive={exp.isActive}
-												seriesId={exp.seriesId}
-                        // ⭐️ CONDITIONAL PROPS: Only pass values if they are defined (i.e., only for projected items)
-                        {...(estimatedAmount !== undefined ? { estimatedAmount } : {})}
-                        {...(autoLogged !== undefined ? { autoLogged } : {})}
-											/>
-										);
-									})}
-								</React.Fragment>
-						)})
-			) : (
-				showFallback && (
+                  }}
+                >
+                  <FormattedDate
+                    date={dayjs(dateStr, 'YYYY-MM-DD').toDate()}
+                    format="fullNoYear"
+                  />
+                </IonItemDivider>
+  
+                {group.map((exp, idx) => {
+  
+                  // Global expense index, including previous date groups
+                  const currentIndex = expenseIndex++;
+  
+                  const category = getCategory(exp.categoryId);
+                  const subcategory = getSubcategory(exp.subcategoryId);
+                  const accountName =
+                    getAccountName(exp.accountId)?.accountName || '';
+  
+                  const amount =
+                    exp.expenseAmountAlt > 0 ? exp.expenseAmountAlt :
+                    exp.expenseAmountTrip > 0 ? exp.expenseAmountTrip :
+                    exp.expenseAmountDefault;
+  
+                  const isProjected = dayjs(exp.expenseDate)
+                    .startOf('day')
+                    .isSameOrAfter(todayStart);
+  
+                  let estimatedAmount: number | undefined = undefined;
+                  let autoLogged: boolean | undefined = undefined;
+  
+                  if (
+                    isProjected &&
+                    exp.seriesId &&
+                    recurringSeriesMap[exp.seriesId]
+                  ) {
+                    const series = recurringSeriesMap[exp.seriesId];
+                    estimatedAmount = series.estimatedAmount;
+                    autoLogged = series.logAutomatically;
+                  }
+  
+                  const categoryDisplayName = category
+                    ? category.systemCategory
+                      ? t(`categories.${category.categoryName}`)
+                      : category.categoryName
+                    : "";
+  
+                  return (
+                    <React.Fragment key={exp.expenseId}>
+  
+                      <TransactionItem
+                        categoryIcon={
+                          subcategory?.subcategoryIcon ||
+                          category?.categoryIcon || ""
+                        }
+                        categoryColor={
+                          subcategory?.subcategoryColor ||
+                          category?.categoryColor || ""
+                        }
+                        categoryName={
+                          subcategory?.subcategoryName ||
+                          categoryDisplayName ||
+                          "Unknown"
+                        }
+                        accountName={accountName}
+                        expenseNote={exp.expenseNote}
+                        expenseId={exp.expenseId}
+                        expenseAmount={amount}
+                        expenseDate={exp.expenseDate}
+                        expenseCurrencyCode={exp.expenseCurrencyCode}
+                        tripId={exp.tripId}
+                        installmentIndex={exp.installmentIndex}
+                        totalInstallments={exp.totalInstallments}
+                        planner={true}
+                        isActive={exp.isActive}
+                        seriesId={exp.seriesId}
+                        {...(estimatedAmount !== undefined
+                          ? { estimatedAmount }
+                          : {})}
+                        {...(autoLogged !== undefined
+                          ? { autoLogged }
+                          : {})}
+                      />
+  
+                      {/* Ad every 8 expenses for free user */}
+                      {(currentIndex + 1) % 8 === 0 &&
+                      nativeAdFeedId &&
+                      nativeAdSlotKey && (
+                        <NativeAdSlot
+                          feedId={nativeAdFeedId}
+                          slotKey={`${nativeAdSlotKey}-${exp.expenseId}`}
+                          size="small"
+                        />
+                      )}
+  
+                    </React.Fragment>
+                  );
+                })}
+  
+              </React.Fragment>
+            );
+          });
+        })()
+      ) : (
+        showFallback && (
           <div>{t('expenses.no_exp_found')}</div>
         )
-			)}
-
-		</div>
+      )}
+    </div>
   );
 };
 

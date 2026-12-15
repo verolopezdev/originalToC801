@@ -3,6 +3,14 @@ import dayjs, { Dayjs } from "dayjs";
 import { useTranslation } from 'react-i18next';
 import { useExpense } from '../context/ExpenseContext';
 import { useUser } from '../context/UserContext';
+import { Capacitor } from '@capacitor/core';
+import { useIonViewDidEnter, useIonViewWillLeave } from '@ionic/react';
+
+import {
+  NativeAdTemplate
+} from '@capacitor-community/admob';
+
+import NativeAdManager from '../services/NativeAdManager';
 
 import ExpenseCalendar from '../components/ExpenseCalendar';
 import IntervalToolbar from '../components/IntervalToolbar';
@@ -26,6 +34,8 @@ import './Calendar.css';
 import { calendarOutline, listOutline } from 'ionicons/icons';
 import PlannerEstimatedCard from '../components/PlannerEstimatedCard';
 
+const PLANNER_FEED_ID = 'planner-feed';
+
 const Calendar: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { checkExpense } = useExpense(); // Access the addExpense function from the context
@@ -41,10 +51,53 @@ const Calendar: React.FC = () => {
   // Add a new state to manage the active highlight status
   const [highlightActive, setHighlightActive] = useState(false);
   const [estimatedTotal, setEstimatedTotal] = useState(0);
+  const [plannerAdFeedReady, setPlannerAdFeedReady] = useState(false);
 
   useEffect(() => {
     setCurrentDate(prev => prev.locale(i18n.language));
   }, [i18n.language]);
+
+  // Create the small native ad feed when entering Calendar
+  useIonViewDidEnter(() => {
+    const initializeFeed = async () => {
+
+      if (user?.isPremium || !Capacitor.isNativePlatform()) {
+        setPlannerAdFeedReady(false);
+        return;
+      }
+
+      try {
+        await NativeAdManager.createFeed({
+          feedId: PLANNER_FEED_ID,
+          template: NativeAdTemplate.Small,
+          isPremium: Boolean(user?.isPremium),
+          isTesting: true
+        });
+
+        setPlannerAdFeedReady(true);
+
+      } catch (error) {
+        console.error('Error initializing planner ad feed:', error);
+        setPlannerAdFeedReady(false);
+      }
+    };
+
+    void initializeFeed();
+  });
+
+  // Destroy the feed when leaving Calendar
+  useIonViewWillLeave(() => {
+    setPlannerAdFeedReady(false);
+    void NativeAdManager.destroyFeed(PLANNER_FEED_ID);
+  });
+
+  // Destroy the feed if the user becomes premium
+  useEffect(() => {
+    if (user?.isPremium) {
+      setPlannerAdFeedReady(false);
+      void NativeAdManager.destroyFeed(PLANNER_FEED_ID);
+    }
+  }, [user?.isPremium]);
 
   const handleDateChange = (newDate: Dayjs) => {
     // 🚨 1. Reset the highlight state
@@ -133,14 +186,18 @@ const Calendar: React.FC = () => {
             />
           ) : (
             <div className='planner'>
-              <PlannerList  
-                selectedInterval='monthly'      
-                currentDate={currentDate}   
+              <PlannerList
+                selectedInterval='monthly'
+                currentDate={currentDate}
                 targetRef={targetRef}
                 onTodayRendered={handleTodayRendered}
                 scroll={shouldScroll}
                 highlightActive={highlightActive}
                 onEstimatedTotalChange={setEstimatedTotal}
+                nativeAdFeedId={
+                  plannerAdFeedReady ? PLANNER_FEED_ID : undefined
+                }
+                nativeAdSlotKey="planner-inline-ad"
               />
             </div>
           )}

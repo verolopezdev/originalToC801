@@ -6,8 +6,9 @@ import { useTranslation } from 'react-i18next';
 import { Capacitor } from '@capacitor/core';
 import { NativeAdTemplate } from '@capacitor-community/admob';
 import { useUser } from '../context/UserContext';
-import NativeAdSlot from '../components/NativeAdSlot';
 import NativeAdManager from '../services/NativeAdManager';
+import AdSlotController from '../components/AdSlotController';
+import SmallHouseAd from '../components/SmallHouseAd';
 
 // Custom hooks
 import useScrollToTop from '../hooks/useScrollToTop';
@@ -107,48 +108,28 @@ const statistics: React.FC = () => {
 
   const [year, setYear] = useState<number>(currentYear);
   const [month, setMonth] = useState<number>(currentMonthIndex);
-  const [statisticsAdFeedReady, setStatisticsAdFeedReady] = useState(false);
 
-  // Create small native ad when Statistics becomes visible
+  // --------------------------------------------------
+  // Native ads lifecycle
+  // --------------------------------------------------
+
   useIonViewDidEnter(() => {
-    const setupAd = async () => {
-      setStatisticsAdFeedReady(false);
-
-      if (user?.isPremium || !Capacitor.isNativePlatform()) {
-        return;
-      }
-
-      const feed = await NativeAdManager.createFeed({
-        feedId: STATISTICS_FEED_ID,
-        template: NativeAdTemplate.Small,
-        isPremium: Boolean(user?.isPremium),
-        isTesting: true,
-      });
-
-      if (feed) {
-        setStatisticsAdFeedReady(true);
-      }
-    };
-
-    void setupAd();
+    setIsVisible(true);
   });
 
-  // Destroy feed when leaving Statistics
   useIonViewWillLeave(() => {
-    setStatisticsAdFeedReady(false);
+    setIsVisible(false);
     void NativeAdManager.destroyFeed(STATISTICS_FEED_ID);
   });
 
-  // Hide and destroy ad if user becomes premium
+  // Destroy feed if user becomes premium
   useEffect(() => {
     if (user?.isPremium) {
-      setStatisticsAdFeedReady(false);
       void NativeAdManager.destroyFeed(STATISTICS_FEED_ID);
     }
   }, [user?.isPremium]);
-
-  const getMonthName = (date: Date) =>
-    new Intl.DateTimeFormat(i18n.language, { month: "long" }).format(date);
+    const getMonthName = (date: Date) =>
+      new Intl.DateTimeFormat(i18n.language, { month: "long" }).format(date);
 
   // Utility: format date
   const formatDate = (date: Date) => {
@@ -443,14 +424,20 @@ const statistics: React.FC = () => {
                 <span className='date-range-title'>{dateRangeTitle}</span>
               </div>
 
-              {/* Small native ad before chart */}
-              {statisticsAdFeedReady && (
-                <NativeAdSlot
-                  feedId={STATISTICS_FEED_ID}
-                  slotKey={STATISTICS_AD_SLOT_KEY}
-                  size="small"
-                />
-              )}
+              {/* Single small native ad before chart */}
+              {isVisible &&
+                !user?.isPremium &&
+                Capacitor.isNativePlatform() && (
+                  <AdSlotController
+                    feedId={STATISTICS_FEED_ID}
+                    slotKey={STATISTICS_AD_SLOT_KEY}
+                    template={NativeAdTemplate.Small}
+                    size="small"
+                    isPremium={Boolean(user?.isPremium)}
+                    timeoutMs={12000}
+                    fallback={<SmallHouseAd />}
+                  />
+                )}
               
               {/* Chart bar */}
               <div className='chart-bar'>

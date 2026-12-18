@@ -51,53 +51,34 @@ const Calendar: React.FC = () => {
   // Add a new state to manage the active highlight status
   const [highlightActive, setHighlightActive] = useState(false);
   const [estimatedTotal, setEstimatedTotal] = useState(0);
+  const [adsActive, setAdsActive] = useState(false);
   const [plannerAdFeedReady, setPlannerAdFeedReady] = useState(false);
 
   useEffect(() => {
     setCurrentDate(prev => prev.locale(i18n.language));
   }, [i18n.language]);
 
-  // Create the small native ad feed when entering Calendar
+
+  // --------------------------------------------------
+  // Native ads lifecycle
+  // --------------------------------------------------
+
   useIonViewDidEnter(() => {
-    const initializeFeed = async () => {
-
-      if (user?.isPremium || !Capacitor.isNativePlatform()) {
-        setPlannerAdFeedReady(false);
-        return;
-      }
-
-      try {
-        await NativeAdManager.createFeed({
-          feedId: PLANNER_FEED_ID,
-          template: NativeAdTemplate.Small,
-          isPremium: Boolean(user?.isPremium),
-          isTesting: true
-        });
-
-        setPlannerAdFeedReady(true);
-
-      } catch (error) {
-        console.error('Error initializing planner ad feed:', error);
-        setPlannerAdFeedReady(false);
-      }
-    };
-
-    void initializeFeed();
+    setAdsActive(true);
   });
 
-  // Destroy the feed when leaving Calendar
   useIonViewWillLeave(() => {
-    setPlannerAdFeedReady(false);
+    setAdsActive(false);
     void NativeAdManager.destroyFeed(PLANNER_FEED_ID);
   });
 
-  // Destroy the feed if the user becomes premium
+  // Destroy feed if user becomes premium
   useEffect(() => {
     if (user?.isPremium) {
-      setPlannerAdFeedReady(false);
       void NativeAdManager.destroyFeed(PLANNER_FEED_ID);
     }
   }, [user?.isPremium]);
+
 
   const handleDateChange = (newDate: Dayjs) => {
     // 🚨 1. Reset the highlight state
@@ -195,7 +176,11 @@ const Calendar: React.FC = () => {
                 highlightActive={highlightActive}
                 onEstimatedTotalChange={setEstimatedTotal}
                 nativeAdFeedId={
-                  plannerAdFeedReady ? PLANNER_FEED_ID : undefined
+                  adsActive &&
+                  !user?.isPremium &&
+                  Capacitor.isNativePlatform()
+                    ? PLANNER_FEED_ID
+                    : undefined
                 }
                 nativeAdSlotKey="planner-inline-ad"
               />

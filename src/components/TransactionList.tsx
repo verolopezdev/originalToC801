@@ -7,7 +7,10 @@ import { Dayjs } from 'dayjs';
 
 // App components
 import TransactionItem from './TransactionItem';
-import NativeAdSlot from './NativeAdSlot';
+import { NativeAdTemplate } from '@capacitor-community/admob';
+import AdSlotController from './AdSlotController';
+import SmallHouseAd from './SmallHouseAd';
+import { useUser } from '../context/UserContext';
 
 // Styles
 import '../Main.css';
@@ -35,6 +38,8 @@ const TransactionList: React.FC<Props> = ({
   nativeAdSlotKey,
 }) => {
   const { t } = useTranslation();
+  const { user } = useUser();
+  const isPremium = user?.isPremium ?? false;
 
   const limit = fixedLimit || null;
 
@@ -145,10 +150,14 @@ const TransactionList: React.FC<Props> = ({
                 {(index + 1) % 8 === 0 &&
                   nativeAdFeedId &&
                   nativeAdSlotKey && (
-                    <NativeAdSlot
+                    <AdSlotController
                       feedId={nativeAdFeedId}
                       slotKey={`${nativeAdSlotKey}-${exp.expenseId}`}
+                      template={NativeAdTemplate.Small}
                       size="small"
+                      isPremium={isPremium}
+                      timeoutMs={12000}
+                      fallback={<SmallHouseAd />}
                     />
                   )}
               </React.Fragment>

@@ -21,10 +21,7 @@ import {
   useIonRouter,
 } from '@ionic/react';
 
-import {
-  NativeAdFeed,
-  NativeAdTemplate,
-} from '@capacitor-community/admob';
+import { NativeAdTemplate } from '@capacitor-community/admob';
 
 // Custom hooks
 import useScrollToTop from '../hooks/useScrollToTop';
@@ -45,7 +42,7 @@ import DashboardMainTrip from '../components/DashboardMainTrip';
 import TransactionList from '../components/TransactionList';
 import Footer from '../components/Footer';
 import { SubscribeSlider } from '../components/SubscribeSlider';
-import NativeAdSlot from '../components/NativeAdSlot';
+import AdSlotController from '../components/AdSlotController';
 
 // Icons
 import {
@@ -141,19 +138,8 @@ const Dashboard: React.FC = () => {
   // Native Ad state
   // --------------------------------------------------
 
-  const [adFeedReady, setAdFeedReady] = useState(false);
+  const [adsActive, setAdsActive] = useState(false);
   const [transactionAdFeedReady, setTransactionAdFeedReady] = useState(false);
-
-  const adFeedRef = useRef<
-    Awaited<ReturnType<typeof NativeAdFeed.create>> | null
-  >(null);
-
-  // Prevent outdated asynchronous feed creation.
-  const feedGenerationRef = useRef(0);
-
-  // Keep the latest premium status available to async functions.
-  const isPremiumRef = useRef(Boolean(user?.isPremium));
-  isPremiumRef.current = Boolean(user?.isPremium);
 
   // --------------------------------------------------
   // Initialize interval
@@ -276,66 +262,54 @@ const Dashboard: React.FC = () => {
   }, [trip, allSelectedCurrencies]);
 
   // --------------------------------------------------
-  // Native Ad: create feed
+  // Native Ads: Dashboard lifecycle
   // --------------------------------------------------
 
   useIonViewDidEnter(() => {
-    if (user?.isPremium || !Capacitor.isNativePlatform()) {
+    setAdsActive(true);
+  });
+
+  useIonViewWillLeave(() => {
+    setAdsActive(false);
+  });
+
+  // Create the transactions feed.
+  // The medium dashboard feed is managed by AdSlotController.
+  useEffect(() => {
+    if (
+      !adsActive ||
+      user?.isPremium ||
+      !Capacitor.isNativePlatform()
+    ) {
+      setTransactionAdFeedReady(false);
       return;
     }
-  
-    const createFeeds = async () => {
-      const mediumFeed = await NativeAdManager.createFeed({
-        feedId: FEED_ID,
-        template: NativeAdTemplate.Medium,
-        isPremium: Boolean(user?.isPremium),
-        isTesting: true,
-      });
-  
-      if (mediumFeed) {
-        setAdFeedReady(true);
-      }
-  
-      const smallFeed = await NativeAdManager.createFeed({
+
+    let active = true;
+
+    const createTransactionFeed = async () => {
+      const feed = await NativeAdManager.createFeed({
         feedId: TRANSACTIONS_FEED_ID,
         template: NativeAdTemplate.Small,
         isPremium: Boolean(user?.isPremium),
         isTesting: true,
       });
-  
-      if (smallFeed) {
-        setTransactionAdFeedReady(true);
+
+      if (active) {
+        setTransactionAdFeedReady(Boolean(feed));
       }
     };
-  
-    void createFeeds();
-  });
 
-  // --------------------------------------------------
-  // Native Ad: destroy feed when leaving Dashboard
-  // --------------------------------------------------
+    void createTransactionFeed();
 
-  useIonViewWillLeave(() => {
-    setAdFeedReady(false);
-    setTransactionAdFeedReady(false);
-  
-    void NativeAdManager.destroyFeed(FEED_ID);
-    void NativeAdManager.destroyFeed(TRANSACTIONS_FEED_ID);
-  });
-
-  // --------------------------------------------------
-  // Native Ad: remove feed for premium users
-  // --------------------------------------------------
-
-  useEffect(() => {
-    if (user?.isPremium) {
-      setAdFeedReady(false);
+    return () => {
+      active = false;
       setTransactionAdFeedReady(false);
-  
-      void NativeAdManager.destroyFeed(FEED_ID);
+
+      // Destroy feeds after the ad components have been removed.
       void NativeAdManager.destroyFeed(TRANSACTIONS_FEED_ID);
-    }
-  }, [user?.isPremium]);
+    };
+  }, [adsActive, user?.isPremium]);
 
   // --------------------------------------------------
   // Footer menu
@@ -454,14 +428,42 @@ const Dashboard: React.FC = () => {
 
           {/* Native medium ad */}
 
-          {Capacitor.isNativePlatform() &&
-            !user?.isPremium &&
-            adFeedReady && (
-              <NativeAdSlot
-                feedId={FEED_ID}
-                slotKey={AD_SLOT_KEY}
-              />
-            )}
+          {/* Medium ad with house ad fallback */}
+
+        {adsActive &&
+          Capacitor.isNativePlatform() &&
+          !user?.isPremium && (
+            <AdSlotController
+              feedId={FEED_ID}
+              slotKey={AD_SLOT_KEY}
+              template={NativeAdTemplate.Medium}
+              size="medium"
+              isPremium={Boolean(user?.isPremium)}
+              timeoutMs={5000}
+              fallback={
+                <div className="house-ad house-ad--medium">
+                  <div className="house-ad__content">
+                    <strong>
+                      Get more from Expense Tracker
+                    </strong>
+
+                    <p>
+                      Unlock Premium features and enjoy a more powerful
+                      expense tracking experience.
+                    </p>
+                  </div>
+
+                  <IonButton
+                    routerLink="/app/getpremium"
+                    routerDirection="forward"
+                    fill="outline"
+                  >
+                    Explore Premium
+                  </IonButton>
+                </div>
+              }
+            />
+          )}
 
           {/* Recent expenses */}
 

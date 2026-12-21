@@ -30,7 +30,7 @@ const WelcomeScreen: React.FC = () => {
           {/* Logo and app name */}
           <div className="centered-container">
             <img
-              src="/assets/images/logo.png"
+              src="/assets/images/logo.png" 
               alt="App logo"
               className="app-logo big-logo"
             />

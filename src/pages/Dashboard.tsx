@@ -22,6 +22,7 @@ import {
 } from '@ionic/react';
 
 import { NativeAdTemplate } from '@capacitor-community/admob';
+import MediumHouseAd from '../components/MediumHouseAd';
 
 // Custom hooks
 import useScrollToTop from '../hooks/useScrollToTop';
@@ -440,28 +441,7 @@ const Dashboard: React.FC = () => {
               size="medium"
               isPremium={Boolean(user?.isPremium)}
               timeoutMs={5000}
-              fallback={
-                <div className="house-ad house-ad--medium">
-                  <div className="house-ad__content">
-                    <strong>
-                      Get more from Expense Tracker
-                    </strong>
-
-                    <p>
-                      Unlock Premium features and enjoy a more powerful
-                      expense tracking experience.
-                    </p>
-                  </div>
-
-                  <IonButton
-                    routerLink="/app/getpremium"
-                    routerDirection="forward"
-                    fill="outline"
-                  >
-                    Explore Premium
-                  </IonButton>
-                </div>
-              }
+              fallback={<MediumHouseAd />}
             />
           )}
 

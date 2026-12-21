@@ -435,6 +435,12 @@
     "subtitle": "Exportez vos données de dépenses",
     "what_to_do": "Sélectionnez une période et un format pour générer votre rapport de dépenses avec graphiques et tableaux."
   },
+  "mediumAd": {
+    "headline": "Suivez vos dépenses",
+    "headlineHighlight": "Partout",
+    "description": "Gérez votre argent plus intelligemment grâce à des outils performants et des fonctionnalités exclusives.",
+    "button": "Découvrir Premium"
+  },
   "members": {
     "title": "Membres",
     "administrator": "Administrateur",

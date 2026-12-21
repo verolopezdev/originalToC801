@@ -1,57 +1,322 @@
+
+/* =========================================
+   HOUSE AD - LIGHT MODE
+========================================= */
+
 .small-house-ad {
+  --house-bg: #ffffff;
+  --house-text: #101d35;
+  --house-secondary: #515d70;
+  --house-border: #e7edf3;
+  --house-blue: #1674ed;
+  --house-blue-dark: #0755c9;
+
+  position: relative;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 120px;
+
   margin: 12px 0;
   padding: 12px;
-  background: var(--ion-card-background, #fff);
-  border: 1px solid var(--ion-color-light-shade);
-  border-radius: 12px;
+
   box-sizing: border-box;
-  width: 100%;
+  overflow: hidden;
+
+  border: 1px solid var(--house-border);
+  border-radius: 14px;
+
+  background: var(--house-bg);
+  color: var(--house-text);
+
+  box-shadow: 0 3px 12px rgba(20, 40, 70, 0.09);
 }
 
-.small-house-ad__content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
+/* =========================================
+   LOGO VISUAL
+========================================= */
 
-.small-house-ad__text {
+.small-house-ad__visual {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 20%;
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  flex: 1;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
 }
 
-.small-house-ad__text strong {
-  font-size: 13px;
+.small-house-ad__logo {
+  display: block;
+  width: 60px;
+  height: 60px;
+  padding: 5px;
+  box-sizing: border-box;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.small-house-ad__logo-label {
+  font-size: 9px;
   font-weight: 600;
-  line-height: 1.3;
-  color: var(--ion-text-color);
+  line-height: 1.2;
+
+  text-align: center;
+  white-space: nowrap;
+
+  color: var(--house-text);
 }
 
-.small-house-ad__text span {
-  font-size: 11px;
-  line-height: 1.4;
-  color: var(--ion-color-medium);
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.small-house-ad__main {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  min-width: 0;
+
+  padding: 2px 4px 2px 12px;
+  gap: 6px;
 }
+
+.small-house-ad__app-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  color: var(--house-secondary);
+}
+
+.small-house-ad__app-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 19px;
+  height: 19px;
+
+  border-radius: 5px;
+
+  background: var(--house-blue);
+  color: #ffffff;
+}
+
+.small-house-ad__app-icon ion-icon {
+  font-size: 13px;
+}
+
+.small-house-ad__headline {
+  width: 100%;
+
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+
+  color: var(--house-text);
+
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.small-house-ad__headline span {
+  display: block;
+  color: var(--house-blue);
+}
+
+.small-house-ad__description {
+  width: 100%;
+
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  color: var(--house-secondary);
+
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Right-side destination photograph */
+
+.small-house-ad__destination {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 32%;
+
+  overflow: hidden;
+  z-index: 1;
+}
+
+.small-house-ad__destination-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Gradient blending photograph into banner */
+
+.small-house-ad__destination::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    var(--house-bg) 0%,
+    transparent 75%
+  );
+}
+
+/* Keep globe and text above background */
+/*
+.small-house-ad__visual {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 25%;
+}*/
+
+.small-house-ad__main {
+  position: relative;
+  z-index: 2;
+
+  flex: 1 1 0%;
+  min-width: 0;
+
+  padding-right: 22%;
+}
+
+/* =========================================
+   CTA BUTTON
+========================================= */
 
 .small-house-ad__button {
-  flex-shrink: 0;
-  margin: 0;
-  font-size: 11px;
-  --border-radius: 8px;
-  --padding-start: 10px;
-  --padding-end: 10px;
-  --padding-top: 7px;
-  --padding-bottom: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  height: 22px;
+  min-height: 22px;
+
+  padding: 0 8px;
+  margin: 2px 0 0;
+
+  border: none;
+  border-radius: 20px;
+
+  background: var(--house-blue);
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
-.small-house-ad__sponsored {
-  margin-top: 6px;
-  font-size: 9px;
-  color: var(--ion-color-medium);
-  text-align: right;
+.small-house-ad__button ion-icon {
+  font-size: 12px;
 }
+
+.small-house-ad__button:active {
+  opacity: 0.8;
+}
+
+/* =========================================
+   SPONSORED
+========================================= */
+
+.small-house-ad__sponsored {
+  position: absolute;
+  right: 9px;
+  bottom: 5px;
+
+  font-size: 8px;
+  color: var(--house-secondary);
+  opacity: 0.65;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark .small-house-ad,
+.dark .small-house-ad {
+  --house-bg: #202733;
+  --house-text: #f4f7fc;
+  --house-secondary: #bdc7d5;
+  --house-border: #354152;
+  --house-blue: #2685f5;
+  --house-blue-dark: #1267ce;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   SMALL SCREENS
+========================================= */
+/*
+@media (max-width: 350px) {
+  .small-house-ad {
+    min-height: 120px;
+    padding: 9px;
+  }
+
+  .small-house-ad__visual {
+    flex-basis: 26%;
+  }
+
+  .small-house-ad__main {
+    padding-left: 9px;
+    gap: 5px;
+  }
+
+  .small-house-ad__headline {
+    font-size: 14px;
+  }
+
+  .small-house-ad__description {
+    font-size: 10px;
+  }
+
+  .small-house-ad__globe {
+    width: 48px;
+    height: 48px;
+  }
+
+  .small-house-ad__globe ion-icon {
+    font-size: 37px;
+  }
+}
+*/

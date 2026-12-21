@@ -435,6 +435,12 @@
     "subtitle": "Exporte os seus dados de despesas",
     "what_to_do": "Selecione um intervalo de tempo e formato para gerar o seu relatório de despesas com gráficos e tabelas."
   },
+  "mediumAd": {
+    "headline": "Suivez vos dépenses",
+    "headlineHighlight": "Partout",
+    "description": "Gérez votre argent plus intelligemment grâce à des outils performants et des fonctionnalités exclusives.",
+    "button": "Découvrir Premium"
+  },
   "members": {
     "title": "Membros",
     "administrator": "Administrador",

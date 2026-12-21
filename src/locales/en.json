@@ -436,6 +436,12 @@
     "subtitle": "Export Your Expense Data",
     "what_to_do": "Select a time range and format to generate your expense report with charts and tables."
   },
+  "mediumAd": {
+    "headline": "Track Your Expenses",
+    "headlineHighlight": "Anywhere",
+    "description": "Manage your money smarter with powerful tools and exclusive features.",
+    "button": "Explore Premium"
+  },
   "members": {
     "title": "Members",
     "administrator": "Administrator",

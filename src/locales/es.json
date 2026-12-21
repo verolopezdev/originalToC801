@@ -435,6 +435,12 @@
     "subtitle": "Exporta tus datos de gastos",
     " what_to_do": "Selecciona un rango de tiempo y formato para generar tu informe de gastos con gráficos y tablas."
   },
+  "mediumAd": {
+    "headline": "Controla tus gastos",
+    "headlineHighlight": "Donde quieras",
+    "description": "Administra tu dinero de forma más inteligente con herramientas avanzadas y funciones exclusivas.",
+    "button": "Descubre Premium"
+  },
   "members": {
     "title": "Miembros",
     "administrator": "Administrador",

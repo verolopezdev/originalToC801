@@ -431,8 +431,7 @@ const Dashboard: React.FC = () => {
 
           {/* Medium ad with house ad fallback */}
 
-        {adsActive &&
-          Capacitor.isNativePlatform() &&
+        {Capacitor.isNativePlatform() &&
           !user?.isPremium && (
             <AdSlotController
               feedId={FEED_ID}

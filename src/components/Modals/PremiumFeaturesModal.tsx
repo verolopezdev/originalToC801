@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { useHistory } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import NativeAdManager from '../../services/NativeAdManager';
 
 import {
@@ -35,107 +36,108 @@ import './PremiumFeaturesModal.css';
 
 export interface PremiumFeatureItem {
   id: string;
-  title: string;
-  summary: string;
-  highlights: string[];
+  titleKey: string;
+  summaryKey: string;
+  highlightsKeys: string[];
   icon: string;
   accentColor: string;
 }
 
+
 const FEATURES: PremiumFeatureItem[] = [
   {
     id: 'travel-mode',
-    title: 'Travel Mode',
-    summary: 'Keep vacation spending organized.',
-    highlights: [
-      'Separate expenses for each trip',
-      'Track spending in destination currency',
-      'Keep travel finances independent',
+    titleKey: 'premiumFeatures.items.travelMode.title',
+    summaryKey: 'premiumFeatures.items.travelMode.summary',
+    highlightsKeys: [
+      'premiumFeatures.items.travelMode.highlights.separateExpenses',
+      'premiumFeatures.items.travelMode.highlights.destinationCurrency',
+      'premiumFeatures.items.travelMode.highlights.independentFinances',
     ],
     icon: airplaneOutline,
     accentColor: '#cd1c18',
   },
   {
     id: 'multi-currency',
-    title: 'Multi-Currency',
-    summary: 'Manage expenses in different currencies.',
-    highlights: [
-      'Support for multiple currencies',
-      'Automatic exchange rate conversion',
-      'Choose your preferred currencies',
+    titleKey: 'premiumFeatures.items.multiCurrency.title',
+    summaryKey: 'premiumFeatures.items.multiCurrency.summary',
+    highlightsKeys: [
+      'premiumFeatures.items.multiCurrency.highlights.multipleCurrencies',
+      'premiumFeatures.items.multiCurrency.highlights.automaticConversion',
+      'premiumFeatures.items.multiCurrency.highlights.preferredCurrencies',
     ],
     icon: cashOutline,
     accentColor: '#FF6A00',
   },
   {
     id: 'recurrent-expenses',
-    title: 'Recurring Expenses',
-    summary: 'Automate your regular payments.',
-    highlights: [
-      'Create repeating expenses',
-      'Set weekly, monthly or yearly intervals',
-      'Keep track of ongoing commitments',
+    titleKey: 'premiumFeatures.items.recurringExpenses.title',
+    summaryKey: 'premiumFeatures.items.recurringExpenses.summary',
+    highlightsKeys: [
+      'premiumFeatures.items.recurringExpenses.highlights.repeatingExpenses',
+      'premiumFeatures.items.recurringExpenses.highlights.intervals',
+      'premiumFeatures.items.recurringExpenses.highlights.ongoingCommitments',
     ],
     icon: repeatOutline,
     accentColor: '#ffc600',
   },
   {
     id: 'shared-subscription',
-    title: 'Shared Subscription',
-    summary: 'Share Premium with another person.',
-    highlights: [
-      'Invite one other person',
-      'Access shared financial information',
-      'Keep individual expense ownership',
+    titleKey: 'premiumFeatures.items.sharedSubscription.title',
+    summaryKey: 'premiumFeatures.items.sharedSubscription.summary',
+    highlightsKeys: [
+      'premiumFeatures.items.sharedSubscription.highlights.invitePerson',
+      'premiumFeatures.items.sharedSubscription.highlights.sharedInformation',
+      'premiumFeatures.items.sharedSubscription.highlights.individualOwnership',
     ],
     icon: peopleOutline,
     accentColor: '#008800',
   },
   {
     id: 'unlimited-categories',
-    title: 'Unlimited Categories & Subcategories',
-    summary: 'Organize expenses without limits.',
-    highlights: [
-      'Create unlimited categories',
-      'Create unlimited subcategories',
-      'Customize your expense organization',
+    titleKey: 'premiumFeatures.items.unlimitedCategories.title',
+    summaryKey: 'premiumFeatures.items.unlimitedCategories.summary',
+    highlightsKeys: [
+      'premiumFeatures.items.unlimitedCategories.highlights.categories',
+      'premiumFeatures.items.unlimitedCategories.highlights.subcategories',
+      'premiumFeatures.items.unlimitedCategories.highlights.customize',
     ],
     icon: pricetagsOutline,
     accentColor: '#4682B4',
   },
   {
     id: 'statistics',
-    title: 'Advanced Statistics',
-    summary: 'Understand your spending patterns.',
-    highlights: [
-      'Pie charts',
-      'Doughnut charts',
-      'Bar charts',
-      'Line charts',
+    titleKey: 'premiumFeatures.items.statistics.title',
+    summaryKey: 'premiumFeatures.items.statistics.summary',
+    highlightsKeys: [
+      'premiumFeatures.items.statistics.highlights.pieCharts',
+      'premiumFeatures.items.statistics.highlights.doughnutCharts',
+      'premiumFeatures.items.statistics.highlights.barCharts',
+      'premiumFeatures.items.statistics.highlights.lineCharts',
     ],
     icon: statsChartOutline,
     accentColor: '#00509d',
   },
   {
     id: 'exports',
-    title: 'PDF & CSV Exports',
-    summary: 'Take your financial data anywhere.',
-    highlights: [
-      'Export reports to PDF or CSV',
-      'Organize reports by category',
-      'Export expenses chronologically',
+    titleKey: 'premiumFeatures.items.exports.title',
+    summaryKey: 'premiumFeatures.items.exports.summary',
+    highlightsKeys: [
+      'premiumFeatures.items.exports.highlights.formats',
+      'premiumFeatures.items.exports.highlights.byCategory',
+      'premiumFeatures.items.exports.highlights.chronological',
     ],
     icon: documentTextOutline,
     accentColor: '#692A97',
   },
   {
     id: 'cloud-sync',
-    title: 'Automatic Cloud Sync',
-    summary: 'Keep your data synchronized automatically.',
-    highlights: [
-      'Automatic synchronization with Dexie Cloud',
-      'Access your data across connected devices',
-      'No manual transfers required',
+    titleKey: 'premiumFeatures.items.cloudSync.title',
+    summaryKey: 'premiumFeatures.items.cloudSync.summary',
+    highlightsKeys: [
+      'premiumFeatures.items.cloudSync.highlights.automaticSync',
+      'premiumFeatures.items.cloudSync.highlights.connectedDevices',
+      'premiumFeatures.items.cloudSync.highlights.noTransfers',
     ],
     icon: cloudDoneOutline,
     accentColor: '#a04b90',
@@ -148,11 +150,14 @@ interface PremiumFeaturesModalProps {
   onDidDismiss: () => void;
 }
 
+
 const PremiumFeaturesModal: React.FC<PremiumFeaturesModalProps> = ({
   isOpen,
   onDidDismiss,
 }) => {
+  const { t } = useTranslation();
   const history = useHistory();
+
   const [expandedFeature, setExpandedFeature] = useState<string | null>(null);
 
   const toggleFeature = (id: string) => {
@@ -176,10 +181,15 @@ const PremiumFeaturesModal: React.FC<PremiumFeaturesModalProps> = ({
     >
       <IonHeader className="ion-no-border">
         <IonToolbar>
-          <IonTitle>Premium Features</IonTitle>
+          <IonTitle>
+            {t('premiumFeatures.title')}
+          </IonTitle>
 
           <IonButtons slot="end">
-            <IonButton onClick={onDidDismiss} aria-label="Close">
+            <IonButton
+              onClick={onDidDismiss}
+              aria-label={t('premiumFeatures.close')}
+            >
               <IonIcon icon={closeOutline} />
             </IonButton>
           </IonButtons>
@@ -188,7 +198,7 @@ const PremiumFeaturesModal: React.FC<PremiumFeaturesModalProps> = ({
 
       <IonContent className="ion-padding">
         <p className="premium-modal-subtitle">
-          Everything you need to take control of your finances.
+          {t('premiumFeatures.subtitle')}
         </p>
 
         <div className="premium-features-list">
@@ -198,7 +208,9 @@ const PremiumFeaturesModal: React.FC<PremiumFeaturesModalProps> = ({
             return (
               <div
                 key={feature.id}
-                className={`premium-feature-accordion ${isExpanded ? 'expanded' : ''}`}
+                className={`premium-feature-accordion ${
+                  isExpanded ? 'expanded' : ''
+                }`}
               >
                 <button
                   type="button"
@@ -217,11 +229,11 @@ const PremiumFeaturesModal: React.FC<PremiumFeaturesModalProps> = ({
 
                   <div className="premium-feature-info">
                     <h4 className="premium-feature-title">
-                      {feature.title}
+                      {t(feature.titleKey)}
                     </h4>
 
                     <p className="premium-feature-summary">
-                      {feature.summary}
+                      {t(feature.summaryKey)}
                     </p>
                   </div>
 
@@ -233,16 +245,17 @@ const PremiumFeaturesModal: React.FC<PremiumFeaturesModalProps> = ({
 
                 {isExpanded && (
                   <div className="premium-feature-details">
-                    {feature.highlights.map((highlight, index) => (
+                    {feature.highlightsKeys.map((highlightKey) => (
                       <div
-                        key={index}
+                        key={highlightKey}
                         className="premium-feature-highlight"
                       >
                         <IonIcon
                           icon={checkmarkCircleOutline}
                           color="success"
                         />
-                        <span>{highlight}</span>
+
+                        <span>{t(highlightKey)}</span>
                       </div>
                     ))}
                   </div>
@@ -264,7 +277,7 @@ const PremiumFeaturesModal: React.FC<PremiumFeaturesModalProps> = ({
           }}
         >
           <IonIcon slot="start" icon={sparklesOutline} />
-          Unlock Premium
+          {t('premiumFeatures.unlock')}
         </IonButton>
       </IonFooter>
     </IonModal>

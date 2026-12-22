@@ -495,6 +495,87 @@
     "travel_mode_description": "Automatically switch currencies when traveling and keep your expenses organized in your destination currency.",
     "alternative_currencies_description": "Unlock Premium to add alternative currencies and manage multiple currencies in your expense tracker."
   },
+  "premiumFeatures": {
+    "title": "Premium Features",
+    "subtitle": "Everything you need to take control of your finances.",
+    "close": "Close",
+    "unlock": "Unlock Premium",
+    "items": {
+      "travelMode": {
+        "title": "Travel Mode",
+        "summary": "Keep vacation spending organized.",
+        "highlights": {
+          "separateExpenses": "Separate expenses for each trip",
+          "destinationCurrency": "Track spending in destination currency",
+          "independentFinances": "Keep travel finances independent"
+        }
+      },
+      "multiCurrency": {
+        "title": "Multi-Currency",
+        "summary": "Manage expenses in different currencies.",
+        "highlights": {
+          "multipleCurrencies": "Support for multiple currencies",
+          "automaticConversion": "Automatic exchange rate conversion",
+          "preferredCurrencies": "Choose your preferred currencies"
+        }
+      },
+      "recurringExpenses": {
+        "title": "Recurring Expenses",
+        "summary": "Automate your regular payments.",
+        "highlights": {
+          "repeatingExpenses": "Create repeating expenses",
+          "intervals": "Set weekly, monthly or yearly intervals",
+          "ongoingCommitments": "Keep track of ongoing commitments"
+        }
+      },
+      "sharedSubscription": {
+        "title": "Shared Subscription",
+        "summary": "Share Premium with another person.",
+        "highlights": {
+          "invitePerson": "Invite one other person",
+          "sharedInformation": "Access shared financial information",
+          "individualOwnership": "Keep individual expense ownership"
+        }
+      },
+      "unlimitedCategories": {
+        "title": "Unlimited Categories & Subcategories",
+        "summary": "Organize expenses without limits.",
+        "highlights": {
+          "categories": "Create unlimited categories",
+          "subcategories": "Create unlimited subcategories",
+          "customize": "Customize your expense organization"
+        }
+      },
+      "statistics": {
+        "title": "Advanced Statistics",
+        "summary": "Understand your spending patterns.",
+        "highlights": {
+          "pieCharts": "Pie charts",
+          "doughnutCharts": "Doughnut charts",
+          "barCharts": "Bar charts",
+          "lineCharts": "Line charts"
+        }
+      },
+      "exports": {
+        "title": "PDF & CSV Exports",
+        "summary": "Take your financial data anywhere.",
+        "highlights": {
+          "formats": "Export reports to PDF or CSV",
+          "byCategory": "Organize reports by category",
+          "chronological": "Export expenses chronologically"
+        }
+      },
+      "cloudSync": {
+        "title": "Automatic Cloud Sync",
+        "summary": "Keep your data synchronized automatically.",
+        "highlights": {
+          "automaticSync": "Automatic synchronization with Dexie Cloud",
+          "connectedDevices": "Access your data across connected devices",
+          "noTransfers": "No manual transfers required"
+        }
+      }
+    }
+  },
   "profile": {
     "profile_title": "Profile",
     "user_info": "User information",

@@ -492,6 +492,87 @@
     "travel_mode_description": "Changez automatiquement de devise lorsque vous voyagez et gardez vos dépenses organisées dans la devise de votre destination.",
     "alternative_currencies_description": "Débloquez Premium pour ajouter des devises alternatives et gérer plusieurs devises dans votre application de suivi des dépenses."
   },
+  "premiumFeatures": {
+    "title": "Fonctionnalités Premium",
+    "subtitle": "Tout ce dont vous avez besoin pour maîtriser vos finances.",
+    "close": "Fermer",
+    "unlock": "Débloquer Premium",
+    "items": {
+      "travelMode": {
+        "title": "Mode voyage",
+        "summary": "Gardez vos dépenses de vacances bien organisées.",
+        "highlights": {
+          "separateExpenses": "Séparez les dépenses de chaque voyage",
+          "destinationCurrency": "Suivez vos dépenses dans la devise de destination",
+          "independentFinances": "Gérez séparément les finances de vos voyages"
+        }
+      },
+      "multiCurrency": {
+        "title": "Multi-devises",
+        "summary": "Gérez vos dépenses dans différentes devises.",
+        "highlights": {
+          "multipleCurrencies": "Prise en charge de plusieurs devises",
+          "automaticConversion": "Conversion automatique selon les taux de change",
+          "preferredCurrencies": "Choisissez vos devises préférées"
+        }
+      },
+      "recurringExpenses": {
+        "title": "Dépenses récurrentes",
+        "summary": "Automatisez vos paiements réguliers.",
+        "highlights": {
+          "repeatingExpenses": "Créez des dépenses récurrentes",
+          "intervals": "Définissez des intervalles hebdomadaires, mensuels ou annuels",
+          "ongoingCommitments": "Suivez vos engagements réguliers"
+        }
+      },
+      "sharedSubscription": {
+        "title": "Abonnement partagé",
+        "summary": "Partagez Premium avec une autre personne.",
+        "highlights": {
+          "invitePerson": "Invitez une autre personne",
+          "sharedInformation": "Accédez aux informations financières partagées",
+          "individualOwnership": "Conservez la propriété individuelle de vos dépenses"
+        }
+      },
+      "unlimitedCategories": {
+        "title": "Catégories et sous-catégories illimitées",
+        "summary": "Organisez vos dépenses sans limites.",
+        "highlights": {
+          "categories": "Créez un nombre illimité de catégories",
+          "subcategories": "Créez un nombre illimité de sous-catégories",
+          "customize": "Personnalisez l'organisation de vos dépenses"
+        }
+      },
+      "statistics": {
+        "title": "Statistiques avancées",
+        "summary": "Comprenez vos habitudes de dépenses.",
+        "highlights": {
+          "pieCharts": "Graphiques circulaires",
+          "doughnutCharts": "Graphiques en anneau",
+          "barCharts": "Graphiques à barres",
+          "lineCharts": "Graphiques linéaires"
+        }
+      },
+      "exports": {
+        "title": "Exportations PDF et CSV",
+        "summary": "Emportez vos données financières partout.",
+        "highlights": {
+          "formats": "Exportez vos rapports en PDF ou CSV",
+          "byCategory": "Organisez vos rapports par catégorie",
+          "chronological": "Exportez vos dépenses par ordre chronologique"
+        }
+      },
+      "cloudSync": {
+        "title": "Synchronisation automatique dans le cloud",
+        "summary": "Gardez vos données automatiquement synchronisées.",
+        "highlights": {
+          "automaticSync": "Synchronisation automatique avec Dexie Cloud",
+          "connectedDevices": "Accédez à vos données depuis vos appareils connectés",
+          "noTransfers": "Aucun transfert manuel nécessaire"
+        }
+      }
+    }
+  },
   "profile": {
     "profile_title": "Profil",
     "user_info": "Informations utilisateur",

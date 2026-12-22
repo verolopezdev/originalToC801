@@ -27,7 +27,7 @@ const SubscribeCard: React.FC<SubscribeCardProps> = ({
   return (
     <div
       className="subscribe-card"
-      style={{ '--card-accent': cardGradientVar } as React.CSSProperties}
+      style={{ '--card-accent': cardGradientVar } as React.CSSProperties} 
       onClick={handleClick}
       role="button"
       tabIndex={0}

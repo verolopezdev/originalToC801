@@ -528,6 +528,33 @@
     "personalization": "Personnalisation",
     "themes": "Thèmes"
   },
+  "smallAd": {
+    "travel": {
+      "title": "Gérez vos dépenses en voyage",
+      "description": "Organisez vos dépenses, même hors ligne."
+    },
+    "currency": {
+      "title": "Plusieurs devises",
+      "description": "Suivez vos dépenses dans différentes devises."
+    },
+    "recurring": {
+      "title": "Dépenses récurrentes",
+      "description": "Gardez vos factures et paiements à jour."
+    },
+    "charts": {
+      "title": "Graphiques avancés",
+      "description": "Découvrez les tendances de vos dépenses."
+    },
+    "sharing": {
+      "title": "Partagez votre compte",
+      "description": "Gérez vos dépenses avec une autre personne."
+    },
+    "cloud": {
+      "title": "Sauvegarde cloud",
+      "description": "Gardez vos données synchronisées dans le cloud."
+    },
+    "explorePremium": "Découvrir Premium"
+  },
   "stats": {
     "export_data": "Exporter les données",
     "last_twelve": "12 derniers mois complets",

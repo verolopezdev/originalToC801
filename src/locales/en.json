@@ -531,6 +531,33 @@
     "personalization": "Personalization",
     "themes": "Themes"
   },
+  "smallAd": {
+    "travel": {
+      "title": "Track Expenses Anywhere",
+      "description": "Keep your travel spending organized, even offline."
+    },
+    "currency": {
+      "title": "Multiple Currencies",
+      "description": "Track expenses in different currencies with ease."
+    },
+    "recurring": {
+      "title": "Recurring Expenses",
+      "description": "Keep regular bills and payments on track."
+    },
+    "charts": {
+      "title": "Advanced Charts",
+      "description": "Discover spending patterns with detailed insights."
+    },
+    "sharing": {
+      "title": "Share Your Account",
+      "description": "Manage expenses together with someone you trust."
+    },
+    "cloud": {
+      "title": "Cloud Backup",
+      "description": "Keep your expense data synced in the cloud."
+    },
+    "explorePremium": "Explore Premium"
+  },
   "stats": {
     "export_data": "Export Data",
     "last_twelve": "Last 12 full months",

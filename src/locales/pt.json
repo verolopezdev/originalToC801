@@ -527,6 +527,33 @@
     "personalization": "Personalização",
     "themes": "Temas"
   },
+  "smallAd": {
+    "travel": {
+      "title": "Controle seus gastos em viagens",
+      "description": "Organize seus gastos de viagem, mesmo offline."
+    },
+    "currency": {
+      "title": "Múltiplas moedas",
+      "description": "Acompanhe despesas em diferentes moedas."
+    },
+    "recurring": {
+      "title": "Despesas recorrentes",
+      "description": "Mantenha suas contas e pagamentos em dia."
+    },
+    "charts": {
+      "title": "Gráficos avançados",
+      "description": "Descubra padrões e tendências nos seus gastos."
+    },
+    "sharing": {
+      "title": "Compartilhe sua conta",
+      "description": "Gerencie despesas junto com outra pessoa."
+    },
+    "cloud": {
+      "title": "Backup na nuvem",
+      "description": "Mantenha seus dados sincronizados na nuvem."
+    },
+    "explorePremium": "Conheça o Premium"
+  },
   "stats": {
     "export_data": "Exportar dados",
     "last_twelve": "Últimos 12 meses completos",

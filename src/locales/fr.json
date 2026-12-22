@@ -570,6 +570,26 @@
     "ytd": "Depuis le début de l'année",
     "ydt_msg": "Ce graphique montre vos dépenses mensuelles. Appuyez sur une barre pour voir le montant."
   },
+  "subscribeSlider": {
+    "sectionTitle": "Fonctionnalités Premium",
+    "viewAll": "Tout voir",
+    "travelMode": {
+      "title": "Mode voyage",
+      "description": "Organisez vos dépenses de vacances dans un espace dédié, où que vous soyez."
+    },
+    "multiCurrency": {
+      "title": "Multi-devises",
+      "description": "Gérez vos dépenses dans différentes devises grâce à des conversions automatiques et actualisées."
+    },
+    "recurringExpenses": {
+      "title": "Dépenses récurrentes",
+      "description": "Automatisez vos dépenses régulières et ne manquez plus aucun paiement."
+    },
+    "sharedSubscription": {
+      "title": "Abonnement partagé",
+      "description": "Partagez les avantages Premium avec la personne avec qui vous partagez vos dépenses."
+    }
+  },
   "themes": {
     "theme_title": "Thème",
     "theme_prompt": "Choisissez une couleur pour les boutons, les menus et les accents",

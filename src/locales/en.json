@@ -573,6 +573,26 @@
     "ytd": "Year to date",
     "ydt_msg": "This chart shows your monthly expenses. Tap a bar to view the amount."
   },
+  "subscribeSlider": {
+    "sectionTitle": "Premium features",
+    "viewAll": "View All",
+    "travelMode": {
+      "title": "Travel Mode",
+      "description": "Keep your vacation spending organized in a dedicated space while on the go."
+    },
+    "multiCurrency": {
+      "title": "Multi-Currency",
+      "description": "Manage expenses in different currencies with automatic, up-to-date conversion."
+    },
+    "recurringExpenses": {
+      "title": "Recurring Expenses",
+      "description": "Automate your regular bills and never miss a payment."
+    },
+    "sharedSubscription": {
+      "title": "Shared Subscription",
+      "description": "Share premium benefits with the person you share expenses with."
+    }
+  },
   "themes": {
     "theme_title": "Theme",
     "theme_prompt": "Choose a color for buttons, menus and accents",

@@ -569,6 +569,26 @@
     "ytd": "Acumulado do ano",
     "ydt_msg": "Este gráfico mostra as suas despesas mensais. Toque numa barra para ver o valor."
   },
+  "subscribeSlider": {
+    "sectionTitle": "Recursos Premium",
+    "viewAll": "Ver todos",
+    "travelMode": {
+      "title": "Modo de viagem",
+      "description": "Organize os gastos das suas viagens em um espaço dedicado, onde quer que esteja."
+    },
+    "multiCurrency": {
+      "title": "Multimoeda",
+      "description": "Gerencie despesas em diferentes moedas com conversões automáticas e atualizadas."
+    },
+    "recurringExpenses": {
+      "title": "Despesas recorrentes",
+      "description": "Automatize suas despesas habituais e nunca mais perca um pagamento."
+    },
+    "sharedSubscription": {
+      "title": "Assinatura compartilhada",
+      "description": "Compartilhe os benefícios Premium com a pessoa com quem você divide suas despesas."
+    }
+  },
   "themes": {
     "theme_title": "Tema",
     "theme_prompt": "Escolha uma cor para botões, menus e destaques",

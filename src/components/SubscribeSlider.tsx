@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
+import { useTranslation } from 'react-i18next';
 
 // Ionic components
 import {
@@ -26,8 +27,8 @@ import './SubscribeSlider.css';
 
 interface SubscribeItem {
   id: string;
-  title: string;
-  description: string;
+  titleKey: string;
+  descriptionKey: string;
   route: string;
   icon: string;
   cardGradientVar: string; // e.g. 'var(--red)'
@@ -36,38 +37,37 @@ interface SubscribeItem {
 const DEFAULT_PROMO_ITEMS: SubscribeItem[] = [
   {
     id: 'travel-mode',
-    title: 'Travel Mode',
-    description: 'Keep your vacation spending organized in a dedicated space while on the go.',
+    titleKey: 'subscribeSlider.travelMode.title',
+    descriptionKey: 'subscribeSlider.travelMode.description',
     route: '/app/travelmode',
     icon: airplaneOutline,
     cardGradientVar: 'var(--blue, #00509d)',
   },
   {
     id: 'multi-currency',
-    title: 'Multi-Currency',
-    description: 'Manage expenses in different currencies with automatic, up-to-date conversion.',
+    titleKey: 'subscribeSlider.multiCurrency.title',
+    descriptionKey: 'subscribeSlider.multiCurrency.description',
     route: '/app/currency',
     icon: cashOutline,
     cardGradientVar: 'var(--green, #008800)',
   },
   {
     id: 'recurrent-expenses',
-    title: 'Recurring Expenses',
-    description: 'Automate your monthly fixed bills and never miss a payment in your budget.',
+    titleKey: 'subscribeSlider.recurringExpenses.title',
+    descriptionKey: 'subscribeSlider.recurringExpenses.description',
     route: '/app/reccurrences',
     icon: repeatOutline,
     cardGradientVar: 'var(--orange, #FF6A00)',
   },
   {
     id: 'shared-subscription',
-    title: 'Shared Subscription',
-    description: 'Share premium benefits with the person you split your expenses with.',
+    titleKey: 'subscribeSlider.sharedSubscription.title',
+    descriptionKey: 'subscribeSlider.sharedSubscription.description',
     route: '/app/getpremium',
     icon: peopleOutline,
     cardGradientVar: 'var(--red, #cd1c18)',
   },
 ];
-
 
 interface SubscribeSliderProps {
   items?: SubscribeItem[];
@@ -82,6 +82,7 @@ export const SubscribeSlider: React.FC<SubscribeSliderProps> = ({
   onSlideChange,
   onCardClick,
 }) => {
+  const { t } = useTranslation();
   const swiperRef = useRef<SwiperType | null>(null);
   const [isFeaturesModalOpen, setIsFeaturesModalOpen] = useState(false);
 
@@ -92,7 +93,7 @@ export const SubscribeSlider: React.FC<SubscribeSliderProps> = ({
   return (
     <section>
       <div className='section-header-flex'>
-        <h6 className="section-title section-title-flex">Premium features</h6>
+        <h6 className="section-title section-title-flex">{t('subscribeSlider.sectionTitle')}</h6>
         <button
           type="button"
           className="section-link"
@@ -100,7 +101,7 @@ export const SubscribeSlider: React.FC<SubscribeSliderProps> = ({
             setIsFeaturesModalOpen(true);
           }}
         >
-          View All 
+          {t('subscribeSlider.viewAll')} 
           <IonIcon icon={arrowForwardOutline} />
         </button>
 
@@ -130,8 +131,8 @@ export const SubscribeSlider: React.FC<SubscribeSliderProps> = ({
           {items.map((item) => (
             <SwiperSlide key={item.id}>
               <SubscribeCard
-                title={item.title}
-                description={item.description}
+                title={t(item.titleKey)}
+                description={t(item.descriptionKey)}
                 icon={item.icon}
                 route={item.route}
                 cardGradientVar={item.cardGradientVar}

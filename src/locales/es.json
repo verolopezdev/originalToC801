@@ -569,6 +569,26 @@
     "ytd": "Año acumulado",
     "ydt_msg": "Este gráfico muestra tus gastos mensuales. Toca una barra para ver el monto."
   },
+  "subscribeSlider": {
+    "sectionTitle": "Funciones Premium",
+    "viewAll": "Ver todas",
+    "travelMode": {
+      "title": "Modo de viaje",
+      "description": "Organiza los gastos de tus vacaciones en un espacio independiente, estés donde estés."
+    },
+    "multiCurrency": {
+      "title": "Multimoneda",
+      "description": "Administra gastos en diferentes monedas con conversiones automáticas y actualizadas."
+    },
+    "recurringExpenses": {
+      "title": "Gastos recurrentes",
+      "description": "Automatiza tus gastos habituales y no vuelvas a olvidar un pago."
+    },
+    "sharedSubscription": {
+      "title": "Suscripción compartida",
+      "description": "Comparte los beneficios Premium con la persona con quien compartes tus gastos."
+    }
+  },
   "themes": {
     "theme_title": "Tema",
     "theme_prompt": "Elige un color para los botones, menús y acentos",

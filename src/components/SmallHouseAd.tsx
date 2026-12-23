@@ -25,7 +25,7 @@ const smallAdFeatures: SmallAdFeature[] = [
     id: 'travel',
     titleKey: 'smallAd.travel.title',
     descriptionKey: 'smallAd.travel.description',
-    image: '/assets/ads/man-phone.png',
+    image: '/assets/ads/travel.png',
   },
   {
     id: 'multi-currency',
@@ -43,19 +43,19 @@ const smallAdFeatures: SmallAdFeature[] = [
     id: 'charts',
     titleKey: 'smallAd.charts.title',
     descriptionKey: 'smallAd.charts.description',
-    image: '/assets/ads/woman-currency.png',
+    image: '/assets/ads/charts.png',
   },
   {
     id: 'sharing',
     titleKey: 'smallAd.sharing.title',
     descriptionKey: 'smallAd.sharing.description',
-    image: '/assets/ads/man-phone.png',
+    image: '/assets/ads/sharing.png',
   },
   {
     id: 'cloud',
     titleKey: 'smallAd.cloud.title',
     descriptionKey: 'smallAd.cloud.description',
-    image: '/assets/ads/woman-currency.png',
+    image: '/assets/ads/cloud.png',
   },
 ];
 

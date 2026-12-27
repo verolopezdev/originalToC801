@@ -53,6 +53,11 @@ xmlns:tools="http://schemas.android.com/tools">
         <meta-data
           android:name="com.google.android.gms.ads.APPLICATION_ID"
           android:value="@string/admob_app_id" />
+
+        <!-- next 2 lines keep Google AdMob Native Ad Validator popup from showing -->
+        <meta-data
+          android:name="com.google.android.gms.ads.flag.NATIVE_AD_DEBUGGER_ENABLED"
+          android:value="false" />
     </application>
 
     <!-- Permissions -->

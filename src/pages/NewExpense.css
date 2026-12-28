@@ -93,6 +93,9 @@
 }
 
 .aditional-btn .selected-info .title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   margin: 0;
   text-transform: uppercase;
   font-size: 0.9rem;

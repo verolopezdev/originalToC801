@@ -60,6 +60,7 @@ import {
   arrowBackOutline,
   calendarOutline,
   closeOutline,
+  diamond,
   gitCompareOutline,
   gridOutline,
   notificationsOffOutline,
@@ -632,14 +633,19 @@ const NewExpense: React.FC = () => {
 
             {/* Frecuency */}
             <div
-              className={`aditional-btn ${isTravelMode && 'disabled'}`}
+              className={`aditional-btn ${(!user.isPremium || isTravelMode) && 'disabled'}`}
               onClick={isTravelMode ? undefined : () => setShowFrequencyModal(true)}
             >
               <div>
                 <IonIcon icon={syncOutline} className='small-icon-btn primary' />
               </div>
               <div className='selected-info'>
-                <span className="title">{t('expenses.config_freq')}</span>
+                <span className="title">
+                  {!user.isPremium && (
+                    <IonIcon icon={diamond} />
+                  )}
+                  {t('expenses.config_freq')}
+                </span>
                 {!recurrence.isRecurring ? (
                   <span className='data'>{t('expenses.config_only_once')}</span>
                 ) : (
@@ -658,7 +664,10 @@ const NewExpense: React.FC = () => {
             </div>
 
             {/* Currency */}
-            <div className='aditional-btn' onClick={() => setIsAlternativeModalOpen(true)}>
+            <div 
+              className={`aditional-btn ${!user.isPremium && 'disabled'}`}
+              onClick={() => setIsAlternativeModalOpen(true)}
+            >
               <IonAvatar className="country-avatar country-avatar-small">
                 <img
                   src={getFlagImage(selectedCurrency)}
@@ -667,7 +676,12 @@ const NewExpense: React.FC = () => {
                 />
               </IonAvatar>
               <div className='selected-info'>
-                <span className="title">{t('expenses.config_currency')}</span>
+                <span className="title">
+                  {!user.isPremium && (
+                    <IonIcon icon={diamond} />
+                  )}
+                  {t('expenses.config_currency')}
+                </span>
                 <span className='data'>{selectedCurrency?.name}</span>  
               </div>
             </div>

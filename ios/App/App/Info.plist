@@ -52,9 +52,9 @@
   <key>NSPhotoLibraryAddUsageDescription</key>
   <string>We need permission to save photos to your library.</string>
   <key>GADApplicationIdentifier</key>
-  <!-- next 2 lines keep Google AdMob Native Ad Validator popup from showing -->
   <string>ca-app-pub-3940256099942544~1458002511</string>
+  <!-- next 2 lines keep Google AdMob Native Ad Validator popup from showing -->
   <key>GADNativeAdValidatorEnabled</key>
-<false/>
+  <false/>
 </dict>
 </plist>
